@@ -263,14 +263,29 @@
   .one-workspace { display: flex; align-items: center; gap: 15px; width: 350px; background: white; border: 1px solid #d6d2ef; border-radius: 6px; padding: 20px; position: absolute; bottom: 0; left: calc(50% - 175px); box-shadow: 0 10px 30px #4332ba09; font-size: 16px; color: #8d8b96; }
   .one-workspace strong { color: #333137; font-weight: 450; }
   .one-workspace > svg { color: var(--blue); margin-left: auto; }
-  .solution { padding-top: 105px; padding-bottom: 100px; background: white; max-width: none; }
-  .solution-grid { max-width: 1200px; margin: 65px auto 0; display: grid; grid-template-columns: repeat(3, 1fr); }
-  .solution-card { padding: 34px; border: 1px solid var(--line); position: relative; margin-right: -1px; transition: background .2s; }
-  .solution-card:hover { background: #f8f8fa; }
-  .card-icon { color: var(--blue); display: flex; margin-bottom: 48px; }
-  .solution-card p { font-size: 18px; margin-top: 15px; max-width: 290px; }
-  .card-bottom-label { display: block; padding-top: 38px; margin-top: 30px; border-top: 1px dotted #d0d0d6; font-family: var(--mono); font-size: 11px; color: #8b8b92; }
-  .solution-card::before { content: '+'; position: absolute; top: -14px; right: -5px; color: var(--blue); font-size: 18px; background: white; z-index: 1; }
+  .solution { padding: 85px max(24px, calc((100vw - 1440px) / 2)) 65px; background: white; max-width: none; }
+  .solution .section-heading { text-align: left; max-width: none; margin: 0; }
+  .solution .section-heading p { margin: 22px 0 0; font-size: 16px; max-width: none; }
+  .solution-grid { margin: 80px auto 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .solution-card { position: relative; padding: 18px 17px 16px; display: flex; flex-direction: column; min-width: 0; isolation: isolate; }
+  .solution-card-outline { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1; }
+  .solution-card-outline path { fill: #fff; stroke: #d3d3d6; stroke-width: 1; vector-effect: non-scaling-stroke; transition: stroke .25s; }
+  .solution-card:hover .solution-card-outline path { stroke: #929298; }
+  .solution-card h3 { font-size: 22px; min-height: 44px; padding: 0 0 16px; border-bottom: 1px dotted #c8c8cc; }
+  .solution-art { position: relative; display: block; width: 100%; height: 270px; padding: 0; border: 0; background: transparent; cursor: grab; }
+  .solution-art:active { cursor: grabbing; }
+  .solution-art canvas, .solution-art svg { position: absolute; width: 240px; height: 250px; max-width: 100%; inset: 50% auto auto 50%; transform: translate(-50%, -50%); pointer-events: none; }
+  .solution-art canvas { opacity: 0; }
+  .solution-art canvas[data-ready=true] { opacity: 1; }
+  .solution-art canvas[data-ready=true] + svg { display: none; }
+  .solution-card p { font-size: 16px; color: #303033; line-height: 1.6; padding-top: 16px; border-top: 1px dotted #c8c8cc; }
+  .solution-card-footer { display: flex; align-items: center; gap: 14px; justify-content: space-between; margin-top: auto; padding-top: 18px; }
+  .solution-card-footer > span { font-size: 12px; color: #454549; }
+  .solution-card-footer a { width: 40px; height: 40px; flex-shrink: 0; display: grid; place-items: center; border: 1px solid #d3d3d6; border-radius: 3px 3px 12px 3px; color: #777; font-size: 24px; line-height: 1; transition: color .2s, background .2s; }
+  .solution-card-footer a:hover { background: #f1f1f1; color: #222; }
+  .solution-motion-controls { display: flex; justify-content: flex-end; margin-top: 18px; }
+  .solution-motion-controls button { display: flex; align-items: center; gap: 12px; background: white; border: 1px solid #ddd; padding: 6px 10px; font-family: var(--mono); font-size: 10px; border-radius: 3px; color: #777; }
+  .solution-motion-controls button:hover { color: #222; border-color: #aaa; }
   .workflow { padding: 70px 24px; max-width: 1440px; margin: auto; }
   .workflow-index { display: none; }
   .workflow-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; padding: 70px 0; }
@@ -601,11 +616,8 @@
 @layer responsive {
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
     .button:hover:not(:disabled) { transform: translateY(-2px); }
-    .solution-card, .feature { transition: background .25s, translate .25s, box-shadow .25s; }
-    .solution-card:hover { translate: 0 -5px; box-shadow: 0 14px 25px #20202408; }
+    .feature { transition: background .25s, translate .25s, box-shadow .25s; }
     .feature:hover { background: #eeeeF2; translate: 0 -3px; }
-    .card-icon > svg { transition: transform .25s; }
-    .solution-card:hover .card-icon > svg { transform: translateY(-3px); }
     .team-portrait > span { transition: scale .45s ease; }
     .team-card:hover .team-portrait > span { scale: 1.04; }
     .faq-item summary { transition: color .2s; }
@@ -664,7 +676,7 @@
     .problem, .solution, .features { padding-top: 85px; padding-bottom: 85px; }
     .note-sheet { left: 29%; width: 300px; }
     .note-document { width: 220px; top: 120px; }
-    .solution-card { padding: 26px; }
+    .solution-card { padding: 18px 16px 16px; }
     .solution-card h3 { font-size: 21px; }
     .workflow { padding: 45px 30px; }
     .workflow-panel { padding: 40px 0; grid-template-columns: 1fr 1.1fr; gap: 28px; }
@@ -772,12 +784,12 @@
     .one-workspace { width: 310px; left: calc(50% - 155px); padding: 16px; font-size: 12px; }
     .one-workspace .brand-mark { width: 32px; height: 32px; }
     .solution { padding-top: 75px; padding-bottom: 55px; }
-    .solution-grid { grid-template-columns: 1fr; margin-top: 40px; }
-    .solution-card { padding: 27px; margin: 0 0 -1px; }
-    .card-icon { margin-bottom: 28px; }
-    .solution-card h3 { font-size: 24px; }
+    .solution-grid { grid-template-columns: 1fr; margin-top: 40px; gap: 24px; max-width: 480px; }
+    .solution-card { padding: 18px 16px 16px; }
+    .solution-card h3 { font-size: 21px; }
+    .solution .section-heading p { font-size: 16px; }
+    .solution-motion-controls { max-width: 480px; margin-left: auto; margin-right: auto; }
     .solution-card p { font-size: 16px; max-width: none; }
-    .card-bottom-label { padding-top: 20px; margin-top: 23px; }
     .workflow { padding: 25px 20px 55px; }
     .workflow-panel { display: flex; flex-direction: column; gap: 32px; padding: 40px 0; }
     .workflow-copy { width: 100%; }
@@ -925,7 +937,7 @@
     html { scroll-behavior: auto; }
     .workflow-spotlight { display: none; }
     .feature-previews .preview-animated { animation: none; }
-    .feature-preview-controls button, .review-art-pause, .contact-motion-toggle { display: none; }
+    .feature-preview-controls button, .review-art-pause, .contact-motion-toggle, .solution-motion-controls { display: none; }
     .contact-backdrop svg { animation: none; }
     .sales-cursor, .action-cursor { display: none; }
     .workflow-art { translate: none; }

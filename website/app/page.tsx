@@ -5,6 +5,7 @@ import { Showcase } from '../components/Showcase';
 import { Motion } from '../components/Motion';
 import { Terrain } from '../components/Terrain';
 import { WorkflowVisual } from '../components/WorkflowVisual';
+import { SolutionCards } from '../components/SolutionCards';
 import { FeatureCards } from '../components/FeatureCards';
 import { StoriesCarousel } from '../components/StoriesCarousel';
 import { ContactBackdrop } from '../components/ContactBackdrop';
@@ -33,11 +34,7 @@ export default function Home() {
         <div className="problem-composition" data-reveal><div className="scattered-note note-chat"><span className="note-label"><Icon name="people" size={14} /> The group chat</span><p>“Which itinerary did<br />we finally confirm?”</p><span className="note-time">11:42 AM <span>✓✓</span></span></div><div className="scattered-note note-sheet"><span className="note-label"><Icon name="grid" size={14} /> Bookings final v3.xlsx</span><div className="sheet-lines"><span>Hotel</span><span>Payment</span><span>Status</span><span>Lakeview</span><span>₹12,000</span><span>Check?</span><span>Mountain stay</span><span>Not recorded</span><span>Pending</span></div></div><div className="scattered-note note-document"><Icon name="document" size={28} /><span>Kashmir itinerary<br /><b>Final version.pdf</b></span></div><span className="problem-path" aria-hidden="true" /><div className="one-workspace"><Brand compact /><span>One workspace.<br /><strong>Everyone on the same page.</strong></span><Icon name="check" size={26} /></div></div>
       </section>
 
-      <section className="solution section-shell" aria-labelledby="solution-title"><div className="section-heading" data-reveal><span className="eyebrow">ONE PLATFORM, FROM SALES TO OPERATIONS</span><h2 id="solution-title">Connect your departments.<br /><span>Bring your business together.</span></h2></div><div className="solution-grid">{[
-        { icon: 'document', title: 'Manage your sales', text: 'Turn traveller preferences into considered itineraries and clear quotations.', label: 'ENQUIRIES & QUOTATIONS' },
-        { icon: 'hotel', title: 'Coordinate operations', text: 'Keep bookings, stays, transport, and supplier confirmations connected.', label: 'BOOKINGS & OPERATIONS' },
-        { icon: 'globe', title: 'Support your customers', text: 'Share the trip essentials in one place, from vouchers to document requests.', label: 'THE CUSTOMER TRIP PORTAL' },
-      ].map(item => <article className="solution-card" key={item.title} data-reveal><span className="card-icon"><Icon name={item.icon} size={30} /></span><h3>{item.title}</h3><p>{item.text}</p><span className="card-bottom-label">{item.label}</span></article>)}</div></section>
+      <section className="solution section-shell" id="solutions" aria-labelledby="solution-title"><div className="section-heading" data-reveal><h2 id="solution-title">Connect your departments.<br /><span>Bring your business together.</span></h2><p>One CRM for your travel company’s sales, booking operations, and customer service.</p></div><SolutionCards /></section>
 
       <section className="workflow" id="workflow" aria-label="How travel companies use TravCRM"><div className="workflow-sticky"><nav className="workflow-index" aria-label="Trip workflow stages">{steps.map((step, index) => <a key={step.id} href={`#${step.id}`} data-step={index}><span className="workflow-tick" /><span>0{index + 1}</span><span className="sr-only">{step.label}</span></a>)}</nav><div className="workflow-panels">{steps.map((step, index) => <article className="workflow-panel" id={step.id} key={step.id}><div className="workflow-copy"><span className="eyebrow">0{index + 1} / {step.label}</span><h2>{step.title}<br /><span>{step.emphasis}</span></h2><p>{step.description}</p><div className="workflow-detail">{step.detail}</div></div><WorkflowVisual stage={step.id} /></article>)}</div></div></section>
 

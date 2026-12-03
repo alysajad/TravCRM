@@ -35,6 +35,40 @@ test('responsive page has no horizontal overflow and all sections remain readabl
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, nofollow');
 });
 
+test('solution illustrations animate, respond to input, and pause accessibly', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto('/');
+  await expect(page.locator('.workflow')).toHaveClass(/workflow-enhanced/);
+  await page.evaluate(() => document.fonts.ready);
+  await page.locator('.solution-grid').scrollIntoViewIfNeeded();
+  const artwork = page.getByRole('button', { name: 'Rotate diamond illustration' });
+  const canvas = artwork.locator('canvas');
+  const snapshot = () => canvas.evaluate(el => (el as HTMLCanvasElement).toDataURL());
+  await expect(canvas).toHaveAttribute('data-animating', 'true');
+  const initial = await snapshot();
+  await expect.poll(snapshot).not.toBe(initial);
+  await artwork.hover({ position: { x: 30, y: 100 } });
+  await expect(artwork).toHaveAttribute('data-interacting', 'true');
+  await page.getByRole('button', { name: 'Pause illustrations', exact: true }).click();
+  await expect(canvas).toHaveAttribute('data-animating', 'false');
+  const still = await snapshot();
+  await page.waitForTimeout(180);
+  expect(await snapshot()).toBe(still);
+  await artwork.focus(); await page.keyboard.press('Enter');
+  await expect.poll(snapshot).not.toBe(still);
+  await page.getByRole('button', { name: 'Play illustrations', exact: true }).click();
+  await expect(canvas).toHaveAttribute('data-animating', 'true');
+  await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+  await expect(canvas).toHaveAttribute('data-animating', 'false');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.locator('.solution-grid').scrollIntoViewIfNeeded();
+  await expect(canvas).toHaveAttribute('data-animating', 'false');
+  await expect(page.getByRole('button', { name: 'Pause illustrations', exact: true })).toBeHidden();
+  await page.getByRole('link', { name: 'Explore bookings & operations' }).click();
+  await expect(page).toHaveURL(/#operations$/);
+  await expect(page.locator('#operations')).toBeInViewport();
+});
+
 test('mobile navigation traps focus, closes on Escape, and follows anchors', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
@@ -264,6 +298,8 @@ test('content remains available without JavaScript', async ({ browser }) => {
   await expect(page.locator('.workflow-panel')).toHaveCount(3);
   await expect(page.locator('#operations')).toBeVisible();
   await expect(page.locator('.review-sculpture svg')).toBeVisible();
+  await expect(page.locator('.solution-art svg')).toHaveCount(3);
+  await expect(page.locator('.solution-art svg').first()).toBeVisible();
   await expect(page.locator('.review-slide[data-active=true]')).toContainText('confirmed plan');
   await expect(page.locator('noscript p')).toContainText('Enable JavaScript');
   await context.close();
