@@ -1,0 +1,32 @@
+{
+  "name": "travcrm-website",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "next dev --hostname 0.0.0.0 --port 3001",
+    "build": "next build",
+    "start": "next start --hostname 0.0.0.0 --port 3001",
+    "check": "tsc --noEmit",
+    "test": "tsx --test tests/demo.test.ts",
+    "test:browser": "playwright test"
+  },
+  "dependencies": {
+    "@fontsource-variable/aleo": "5.3.0",
+    "@fontsource-variable/azeret-mono": "5.3.0",
+    "@fontsource-variable/host-grotesk": "5.3.0",
+    "gsap": "3.15.1",
+    "next": "16.5.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.58.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.0"
+  }
+}
