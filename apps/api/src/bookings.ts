@@ -2,6 +2,7 @@ import type { FastifyInstance } from 'fastify'
 import { z } from 'zod'
 import { admin, audit, enforceLimit, HttpError, requirePermission, unwrap } from './core.js'
 import { recordPdf } from './pdf.js'
+import { paymentSummary } from './portal-data.js'
 import { initializeBookingOperations, queueSupplierReminder } from './operations.js'
 
 const id = (value: unknown) => (value as { id: string }).id
@@ -100,7 +101,7 @@ export async function registerBookings(app: FastifyInstance): Promise<void> {
       ctx.db.from('booking_stays').select('booking_id,confirmation_status').eq('company_id', ctx.companyId).in('booking_id', ids),
       ctx.db.from('booking_transport_days').select('booking_id,confirmation_status,driver_status').eq('company_id', ctx.companyId).in('booking_id', ids),
       canReadOperations ? ctx.db.from('booking_services').select('booking_id,status').eq('company_id', ctx.companyId).in('booking_id', ids) : Promise.resolve({ data: [], error: null }),
-      (ctx.platform || ctx.permissions.includes('*') || ctx.permissions.includes('traveller_documents.read')) ? ctx.db.from('booking_traveller_documents').select('booking_id,status').eq('company_id', ctx.companyId).in('booking_id', ids) : Promise.resolve({ data: [], error: null })
+      (ctx.platform || ctx.permissions.includes('*') || ctx.permissions.includes('traveller_documents.read')) ? ctx.db.from('booking_traveller_documents').select('booking_id,status').eq('company_id', ctx.companyId).in('booking_id', ids).is('replaced_by_id', null) : Promise.resolve({ data: [], error: null })
     ])
     for (const result of [tasks, stays, transport, services, travellerDocuments]) if (result.error) throw new HttpError(400, result.error.message)
     const items = (data || []).map(row => { const bookingTasks = (tasks.data || []).filter(x => x.booking_id === row.id); const supplierRows = [...(stays.data || []).filter(x => x.booking_id === row.id).map(x => x.confirmation_status === 'confirmed'), ...(transport.data || []).filter(x => x.booking_id === row.id).map(x => x.confirmation_status === 'confirmed' && ['confirmed','completed'].includes(x.driver_status)), ...(services.data || []).filter(x => x.booking_id === row.id).map(x => ['confirmed','ticketed'].includes(x.status))]; return { ...row, operations: { tasks_total: bookingTasks.length, tasks_done: bookingTasks.filter(x => x.status === 'done').length, suppliers_total: supplierRows.length, suppliers_ready: supplierRows.filter(Boolean).length, missing_documents: (travellerDocuments.data || []).filter(x => x.booking_id === row.id && ['required','rejected','expired'].includes(x.status)).length } } })
@@ -119,7 +120,7 @@ export async function registerBookings(app: FastifyInstance): Promise<void> {
       quoteIds.length ? ctx.db.from('payments').select('*').eq('company_id', ctx.companyId).in('quote_id', quoteIds).order('paid_at', { ascending: false }) : Promise.resolve({ data: [], error: null })
     ])
     for (const result of [stays, transport, documents, revisions, payments]) if (result.error) throw new HttpError(400, result.error.message)
-    return { ...booking, stays: stays.data, transport: transport.data, documents: documents.data, revisions: revisions.data, payments: payments.data }
+    return { ...booking, stays: stays.data, transport: transport.data, documents: documents.data, revisions: revisions.data, payments: payments.data, payment_summary: paymentSummary(booking.total_amount, payments.data || []) }
   })
 
   app.post('/quotes/:id/revisions', async request => {

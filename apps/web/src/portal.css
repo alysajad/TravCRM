@@ -1,0 +1,104 @@
+.trip-portal { --trip-accent:#c084fc; --trip-ink:#4a3a52; --trip-muted:#786780; color:var(--trip-ink); background:#fdf2fb; font-family:Karla,Arial,sans-serif; min-height:100vh; line-height:1.6; }
+.trip-portal * { box-sizing:border-box; }
+.trip-portal h1,.trip-portal h2,.trip-portal h3 { color:var(--trip-ink); }
+.trip-portal a { color:inherit; }
+.trip-portal button,.trip-portal input { font:inherit; }
+.trip-portal :is(a,button,input,summary):focus-visible { outline:3px solid #4a3a52; outline-offset:4px; }
+.trip-masthead { max-width:1180px; margin:auto; padding:24px 32px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+.trip-brand { display:flex; align-items:center; gap:12px; font-size:1.1rem; }
+.trip-brand img { max-height:46px; max-width:150px; object-fit:contain; }
+.trip-masthead>span { color:var(--trip-muted); font-size:.85rem; }
+.trip-main { max-width:1180px; margin:auto; padding:0 32px 24px; }
+.trip-cover { padding:42px 44px 24px; background:#fff; border:1px solid #e9dfee; border-top:6px solid var(--trip-accent); border-radius:4px 4px 20px 20px; }
+.trip-eyebrow { margin:0 0 10px; font-size:.74rem; letter-spacing:.14em; font-weight:700; color:var(--trip-muted); }
+.trip-cover h1 { font-family:Spectral,Georgia,serif; font-size:clamp(2.7rem,6vw,4.8rem); font-weight:500; line-height:1.1; margin:12px 0 18px; overflow-wrap:anywhere; }
+.trip-dates { font-size:1.16rem; margin:0 0 30px; }
+.trip-dates span { color:#b4a2bd; margin:0 6px; }
+.trip-cover-bottom { display:flex; align-items:center; justify-content:space-between; gap:14px; border-top:1px solid #e9dfee; padding-top:18px; color:var(--trip-muted); font-size:.85rem; }
+.trip-text-button { display:inline-flex; align-items:center; gap:8px; border:0; color:inherit; background:none; cursor:pointer; padding:6px 0; }
+.trip-nav { display:flex; gap:25px; overflow-x:auto; white-space:nowrap; padding:19px 3px; border-bottom:1px solid #e9dfee; margin-bottom:24px; }
+.trip-nav a { text-decoration:none; font-weight:700; font-size:.9rem; }
+.trip-nav a:hover { text-decoration:underline; }
+.trip-attention { display:flex; align-items:center; gap:14px; padding:17px 22px; border:1px solid #e9dfee; border-left:4px solid var(--trip-accent); background:#fff; border-radius:12px; margin-bottom:26px; text-decoration:none; }
+.trip-attention small { display:block; color:var(--trip-muted); }
+.trip-attention>span:last-child { margin-left:auto; font-size:1.4rem; }
+.trip-columns { display:grid; grid-template-columns:minmax(0,1.8fr) minmax(280px,1fr); gap:26px; align-items:start; }
+.trip-section { background:#fff; border:1px solid #e9dfee; border-radius:18px; padding:28px; margin-bottom:24px; scroll-margin-top:20px; min-width:0; }
+.trip-section h2 { font-family:Spectral,Georgia,serif; font-size:1.8rem; line-height:1.25; margin:0 0 22px; font-weight:500; }
+.trip-section h3 { font-size:1.1rem; margin:0 0 10px; }
+.trip-section p { font-size:.95rem; }
+.trip-days { list-style:none; padding:0; margin:28px 0 0; }
+.trip-days>li { display:grid; grid-template-columns:52px minmax(0,1fr); gap:18px; padding-bottom:32px; position:relative; }
+.trip-days>li:not(:last-child):before { content:''; position:absolute; left:24px; top:64px; bottom:5px; border-left:1px solid #e9dfee; }
+.trip-day-marker { display:flex; flex-direction:column; align-items:center; padding-top:5px; }
+.trip-day-marker span { font-size:.6rem; letter-spacing:.13em; color:var(--trip-muted); }
+.trip-day-marker strong { font-family:Spectral,Georgia,serif; font-size:1.9rem; line-height:1.2; }
+.trip-day-body>small { color:var(--trip-muted); }
+.trip-day-body h3 { font-family:Spectral,Georgia,serif; font-size:1.4rem; line-height:1.4; margin:3px 0 12px; }
+.trip-prose { white-space:pre-wrap; overflow-wrap:anywhere; color:var(--trip-muted); margin:0 0 18px; }
+.trip-stay { background:#fdf7fc; border-left:3px solid var(--trip-accent); padding:12px 16px; border-radius:0 8px 8px 0; }
+.trip-stay span,.trip-stay small,.trip-stay strong { display:block; }
+.trip-stay span { font-size:.62rem; letter-spacing:.1em; color:var(--trip-muted); }
+.trip-stay small { color:var(--trip-muted); }
+.trip-route { color:var(--trip-muted); }
+.trip-transport,.trip-inclusions { padding-top:20px; border-top:1px solid #e9dfee; margin-top:12px; }
+.trip-portal summary { cursor:pointer; font-weight:700; margin-bottom:14px; }
+.trip-money { margin:0 0 22px; }
+.trip-money>div { display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin:10px 0; }
+.trip-money dd { margin:0; font-weight:700; white-space:nowrap; }
+.trip-money dt { color:var(--trip-muted); }
+.trip-money .trip-balance { border-top:1px solid #e9dfee; padding-top:14px; margin-top:18px; flex-wrap:wrap; }
+.trip-balance dd { font-size:1.8rem; font-family:Spectral,Georgia,serif; }
+.trip-portal .trip-note { color:var(--trip-muted); font-size:.8rem; line-height:1.6; }
+.trip-receipts { padding:0; list-style:none; }
+.trip-receipts li { display:flex; justify-content:space-between; font-size:.85rem; margin:8px 0; }
+.trip-voucher { display:flex; width:100%; align-items:center; justify-content:space-between; gap:12px; padding:14px 0; border:0; border-bottom:1px solid #e9dfee; text-align:left; color:inherit; background:none; cursor:pointer; }
+.trip-voucher small { display:block; color:var(--trip-muted); }
+.trip-contact { display:flex; align-items:center; gap:10px; margin:16px 0; overflow-wrap:anywhere; }
+.trip-passenger-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; margin:24px 0; }
+.trip-passenger { border:1px solid #e9dfee; border-radius:12px; padding:18px; }
+.trip-passenger>header { display:flex; justify-content:space-between; gap:16px; margin-bottom:10px; }
+.trip-passenger>header>span { color:var(--trip-muted); font-size:.85rem; }
+.trip-document { border-top:1px solid #e9dfee; padding:16px 0 6px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+.trip-document>div>span { display:block; color:var(--trip-muted); font-size:.8rem; }
+.trip-document>div>p { margin:6px 0; }
+.trip-upload { display:inline-flex; position:relative; align-items:center; gap:7px; font-size:.8rem; border:1px solid #d7c7df; border-radius:8px; padding:8px 10px; cursor:pointer; }
+.trip-upload input { position:absolute; width:100%; height:100%; opacity:0; top:0; left:0; cursor:pointer; }
+.trip-upload:focus-within { outline:3px solid var(--trip-ink); outline-offset:3px; }
+.trip-upload.disabled { opacity:.55; cursor:default; }
+.trip-portal .trip-error { color:#9c284a; width:100%; }
+.trip-footer { display:flex; justify-content:space-between; gap:16px; color:var(--trip-muted); padding:16px 0; font-size:.8rem; }
+.trip-unavailable { max-width:520px; margin:auto; padding:15vh 28px; text-align:center; }
+.trip-unavailable h1 { font-family:Spectral,Georgia,serif; font-size:2rem; }
+.trip-refresh { background:#4a3a52; color:white; padding:8px; text-align:center; }
+.portal-management>p { max-width:800px; }
+.portal-link-status { display:flex; gap:20px; flex-wrap:wrap; margin:22px 0; }
+.portal-link-status span { color:#786780; }
+.portal-share { margin:22px 0; padding:18px; border:1px solid #e9dfee; border-radius:12px; }
+.portal-share p { color:#786780; font-size:.85rem; }
+.portal-share .field { margin-bottom:12px; }
+.portal-preview { border:1px solid #e9dfee; border-radius:12px; overflow:hidden; margin-top:20px; }
+.portal-preview-label { padding:12px 24px; color:#fff; background:#4a3a52; }
+.portal-document-review { flex-basis:100%; display:grid; gap:12px; padding:14px; background:#fdf2fb; border-radius:8px; }
+.traveller-docs>div { flex-wrap:wrap; }
+@media(max-width:900px) {
+  .trip-columns { grid-template-columns:1fr; }
+  .trip-sidebar { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+  .trip-sidebar .trip-section:last-child { grid-column:1 / -1; }
+}
+@media(max-width:600px) {
+  .trip-main { padding:0 14px 18px; }
+  .trip-masthead { padding:18px; }
+  .trip-masthead>span { display:none; }
+  .trip-cover { padding:28px 22px 18px; }
+  .trip-dates { font-size:1rem; }
+  .trip-cover-bottom { flex-direction:column; align-items:flex-start; gap:6px; }
+  .trip-nav { gap:22px; }
+  .trip-section { padding:22px 18px; }
+  .trip-sidebar,.trip-passenger-grid { display:block; }
+  .trip-passenger { margin-bottom:14px; }
+  .trip-days>li { grid-template-columns:36px minmax(0,1fr); gap:12px; }
+  .trip-days>li:not(:last-child):before { left:17px; }
+  .trip-footer { flex-direction:column; gap:4px; }
+  .portal-preview .trip-main { padding:0 8px; }
+}

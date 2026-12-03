@@ -12,8 +12,9 @@ import { registerBookings } from './bookings.js'
 import { registerOperations, runOperationsJob } from './operations.js'
 import { registerClients } from './clients.js'
 import { registerCatalog } from './catalog.js'
+import { registerPortal, cleanupPortalUploads } from './portal.js'
 
-const app = Fastify({ logger: true, bodyLimit: 1024 * 1024 })
+const app = Fastify({ logger: { redact: ['req.headers.authorization', 'req.headers.cookie', 'res.headers["set-cookie"]'] }, bodyLimit: 1024 * 1024 })
 await app.register(cors, { origin: env.webOrigin.split(',').map(x => x.trim()), methods: ['GET', 'HEAD', 'POST', 'PUT', 'PATCH', 'DELETE'], allowedHeaders: ['Content-Type', 'Authorization', 'X-Company-Id'] })
 await app.register(rawBody, { global: false, encoding: 'utf8', runFirst: true })
 app.setErrorHandler((error, request, reply) => {
@@ -23,7 +24,11 @@ app.setErrorHandler((error, request, reply) => {
   reply.code(status).send({ error: status >= 500 && !(fault instanceof HttpError) ? 'Unexpected server error.' : fault.message })
 })
 app.get('/health', async () => ({ ok: true }))
-app.post('/api/v1/internal/jobs/reminders', runOperationsJob)
+app.post('/api/v1/internal/jobs/reminders', async request => {
+  const result = await runOperationsJob(request)
+  await cleanupPortalUploads()
+  return result
+})
 
 await app.register(async api => {
   api.addHook('onRequest', async request => {
@@ -37,6 +42,7 @@ await app.register(async api => {
   await registerCatalog(api)
   await registerQuotes(api)
   await registerBookings(api)
+  await registerPortal(api)
   await registerOperations(api)
   await registerFinance(api)
   await registerIntegrations(api)

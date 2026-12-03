@@ -61,3 +61,15 @@ Cloudflare Pages is also an option for the static frontend: build from the repos
 This repository builds and its local business checks pass. Test company isolation, live email/WhatsApp sends, Facebook leads, and the full journey in staging before using real records. Because the reference ERP was only inspected without changing entries, review each module’s save and document behavior against your business process before production sign-off.
 
 Invoice PDFs reproduce the observed client, item, subtotal, and GST flow. They do not yet collect every particular required for an official Indian tax invoice; confirm the final invoice fields and numbering with your accountant before issuing them as tax invoices.
+
+## Customer trip portal
+
+Apply `supabase/migrations/0011_customer_trip_portal.sql` after the existing migrations, then deploy both API and web builds. Existing bookings remain private. The existing 15-minute reminder job also cleans abandoned portal uploads after their signed upload credentials have expired; keep that job enabled.
+
+In **Bookings → Customer portal**, preview the customer view, then choose **Enable & create link**. Copy the generated link for the lead traveller. A link expires 30 days after departure (or 30 days from creation for past trips); subsequent booking revisions do not extend it. Replacing or revoking the link invalidates access immediately. Cancelling the booking revokes access permanently, even if it is later reopened. Company suspension and booking-plan restrictions also block access. Company administrators can manage links; other roles need `portal.manage` and booking workspace access. Full links are only shown when created.
+
+In **Travellers & documents**, choose a document type and **Request in portal**. Customers can upload PDF, JPEG, PNG or WebP files up to 10 MiB. Review uploaded files using **Review**, enter a customer-facing reason when rejecting, and optionally record the document expiry date. Previous submissions remain available to staff. Uploads notify the booking owner; unassigned bookings can be reviewed in their booking workspace.
+
+The portal shows the confirmed itinerary, series-wide payment balance, current issued vouchers, passenger names/types and requested document status. Customers cannot edit passenger data, pay online, download identity documents or view staff notes, supplier costs, personal passenger contacts or dates of birth. No email or WhatsApp message is sent automatically; staff share the link themselves. Anyone holding the link can access its booking until revoked or expired.
+
+Validation: `npm run check`, `npm test`, and `npm run build`. Before enabling production links, check two-company isolation and the request/upload/reject/resubmit/verify flow against staging Supabase Storage. The API includes deterministic portal access and projection tests; browser and local PostgreSQL-compatible validation do not replace that live storage check.

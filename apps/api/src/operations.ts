@@ -250,9 +250,10 @@ export async function registerOperations(app: FastifyInstance): Promise<void> {
     const row = unwrap(await ctx.db.from('booking_traveller_documents').insert({ ...parsed.data, company_id: ctx.companyId, booking_id: traveller.booking_id, traveller_id: traveller.id, status: 'uploaded', created_by: ctx.userId }).select('*').single()); await audit(ctx, 'traveller_documents.upload', row.id, { booking: traveller.booking_id }); return row
   })
   app.patch('/traveller-documents/:id/verify', async request => {
-    const ctx = requirePermission(request, 'traveller_documents.verify'); const parsed = z.object({ status: z.enum(['verified','rejected']), notes: z.string().max(2000).nullable().optional() }).safeParse(request.body)
+    const ctx = requirePermission(request, 'traveller_documents.verify'); const parsed = z.object({ status: z.enum(['verified','rejected']), notes: z.string().max(2000).nullable().optional(), customer_reason: z.string().trim().max(500).nullable().optional(), expiry_date: z.iso.date().nullable().optional() }).safeParse(request.body)
     if (!parsed.success) throw new HttpError(400, 'Choose verified or rejected.')
-    const row = unwrap(await ctx.db.from('booking_traveller_documents').update({ ...parsed.data, verified_by: ctx.userId, verified_at: new Date().toISOString(), updated_at: new Date().toISOString() }).eq('company_id', ctx.companyId).eq('id', id(request.params)).select('*').single()); await audit(ctx, `traveller_documents.${parsed.data.status}`, row.id); return row
+    if (parsed.data.status === 'rejected' && !parsed.data.customer_reason) throw new HttpError(400, 'Enter a customer-facing reason for rejection.')
+    const row = unwrap(await ctx.db.from('booking_traveller_documents').update({ ...parsed.data, customer_reason: parsed.data.status === 'verified' ? null : parsed.data.customer_reason, verified_by: ctx.userId, verified_at: new Date().toISOString(), updated_at: new Date().toISOString() }).eq('company_id', ctx.companyId).eq('id', id(request.params)).is('replaced_by_id', null).eq('status', 'uploaded').select('*').single()); await audit(ctx, `traveller_documents.${parsed.data.status}`, row.id); return row
   })
   app.get('/traveller-documents/:id/download-url', async request => {
     const ctx = requirePermission(request, 'traveller_documents.read'); const row = unwrap(await ctx.db.from('booking_traveller_documents').select('storage_path').eq('company_id', ctx.companyId).eq('id', id(request.params)).single())

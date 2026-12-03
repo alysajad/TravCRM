@@ -25,6 +25,7 @@ const PlatformSettings = lazy(() => import('./pages/Platform').then(m => ({ defa
 const PlatformAudit = lazy(() => import('./pages/Platform').then(m => ({ default: m.PlatformAudit })))
 const PlatformCatalog = lazy(() => import('./pages/Catalog').then(m => ({ default: m.PlatformCatalog })))
 const PublicLeadForm = lazy(() => import('./pages/PublicForm'))
+const TripPortal = lazy(() => import('./pages/TripPortal'))
 const TasksPage = lazy(() => import('./pages/Operations').then(m => ({ default: m.TasksPage })))
 const OperationsSettings = lazy(() => import('./pages/Operations').then(m => ({ default: m.OperationsSettings })))
 const NotificationsPage = lazy(() => import('./pages/Operations').then(m => ({ default: m.NotificationsPage })))
@@ -110,6 +111,12 @@ function AppShell({ me, children }: { me: Me; children: React.ReactNode }) {
 }
 
 export default function App() {
+  const location = useLocation()
+  if (location.pathname.startsWith('/trip/')) return <Suspense fallback={<div className="loading-screen">Opening your trip…</div>}><TripPortal key={location.pathname}/></Suspense>
+  return <WorkspaceApp/>
+}
+
+function WorkspaceApp() {
   const location = useLocation()
   const [signedIn, setSignedIn] = useState<boolean | null>(null)
   const [me, setMe] = useState<Me | null>(null)
