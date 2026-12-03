@@ -33,10 +33,16 @@ function inside(kind: Kind, x: number, y: number) {
 }
 const meshes = Object.fromEntries(solutions.map(({ kind }) => {
   const points: number[][] = [];
-  for (let y = 24; y <= 240; y += 2.5) for (let x = 42; x <= 218; x += 2.5) {
+  // Sample a closed surface, including the outer rim and the lock's inner
+  // openings. Front/back sheets alone separate visibly when viewed edge-on.
+  const spacing = 1.25;
+  for (let y = 24; y <= 240; y += spacing) for (let x = 42; x <= 218; x += spacing) {
     if (!inside(kind, x, y)) continue;
     const thickness = kind === 'diamond' ? Math.max(2, 30 * (1 - Math.abs(x - 130) / 90) * (1 - Math.max(0, y - 90) / 135)) : 16;
     points.push([x - 130, y - 135, thickness], [x - 130, y - 135, -thickness]);
+    const rim = !inside(kind, x - spacing, y) || !inside(kind, x + spacing, y)
+      || !inside(kind, x, y - spacing) || !inside(kind, x, y + spacing);
+    if (rim) for (let z = -thickness + spacing; z < thickness; z += spacing) points.push([x - 130, y - 135, z]);
   }
   return [kind, points];
 })) as Record<Kind, number[][]>;
@@ -54,15 +60,22 @@ function HalftoneObject({ kind, paused }: { kind: Kind; paused: boolean }) {
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
     let frame = 0, last = 0, inView = false, target = 0, pointer = 0;
     const pixels = new Uint8Array(130 * 110);
+    const depths = new Float32Array(pixels.length);
     const draw = () => {
-      ctx.clearRect(0, 0, 260, 270); pixels.fill(0);
+      ctx.clearRect(0, 0, 260, 270); pixels.fill(0); depths.fill(-Infinity);
       const yaw = angle.current + pointer, cos = Math.cos(yaw), sin = Math.sin(yaw);
       for (const [x, y, z] of meshes[kind]) {
         const depth = z * cos - x * sin;
         const perspective = 600 / (600 - depth);
         const col = Math.round((130 + (x * cos + z * sin) * perspective) / 2);
         const row = Math.round((135 + y * perspective) / 2.5);
-        if (col >= 0 && col < 130 && row >= 0 && row < 110) pixels[row * 130 + col] = Math.max(pixels[row * 130 + col], depth > 0 ? 2 : 1);
+        if (col >= 0 && col < 130 && row >= 0 && row < 110) {
+          const index = row * 130 + col;
+          if (depth > depths[index]) {
+            depths[index] = depth;
+            pixels[index] = depth > 18 ? 3 : depth > -18 ? 2 : 1;
+          }
+        }
       }
       ctx.fillStyle = '#5140ff';
       for (let row = 0; row < 110; row++) {
@@ -71,8 +84,8 @@ function HalftoneObject({ kind, paused }: { kind: Kind; paused: boolean }) {
           if (!strength) continue;
           const start = col;
           while (col + 1 < 130 && pixels[row * 130 + col + 1] === strength) col++;
-          ctx.globalAlpha = strength === 2 ? 1 : .6;
-          ctx.fillRect(start * 2, row * 2.5, (col - start + 1) * 2 - .5, strength === 2 ? 1.3 : .8);
+          ctx.globalAlpha = .55 + strength * .15;
+          ctx.fillRect(start * 2, row * 2.5, (col - start + 1) * 2, 1.3);
         }
       }
       ctx.globalAlpha = 1; canvas.dataset.ready = 'true';

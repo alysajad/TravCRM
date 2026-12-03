@@ -69,6 +69,39 @@ test('solution illustrations animate, respond to input, and pause accessibly', a
   await expect(page.locator('#operations')).toBeInViewport();
 });
 
+test('halftone objects have solid sides at both edge-on viewing angles', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/#solutions');
+  const objects = page.locator('.solution-art');
+  for (let turn = 1; turn <= 4; turn++) {
+    for (let index = 0; index < 3; index++) {
+      const object = objects.nth(index), canvas = object.locator('canvas');
+      await expect(canvas).toHaveAttribute('data-ready', 'true');
+      await object.click();
+      if (turn !== 1 && turn !== 4) continue;
+      // Inspect a solid cross-section below the lock's intentional keyhole.
+      // Union adjacent scanlines so the halftone spacing isn't counted as a gap.
+      const gap = await canvas.evaluate((el, logicalY) => {
+        const c = el as HTMLCanvasElement;
+        const ctx = c.getContext('2d')!;
+        const top = Math.floor((logicalY - 3) * c.height / 270);
+        const height = Math.ceil(6 * c.height / 270);
+        const data = ctx.getImageData(0, top, c.width, height).data;
+        const columns = Array.from({ length: c.width }, (_, x) => {
+          for (let y = 0; y < height; y++) if (data[(y * c.width + x) * 4 + 3] > 30) return true;
+          return false;
+        });
+        const first = columns.indexOf(true), last = columns.lastIndexOf(true);
+        if (first < 0 || last - first < 10) return Infinity;
+        let longest = 0, run = 0;
+        for (let x = first; x <= last; x++) { run = columns[x] ? 0 : run + 1; longest = Math.max(longest, run); }
+        return longest;
+      }, index === 2 ? 205 : 160);
+      expect(gap).toBeLessThanOrEqual(3);
+    }
+  }
+});
+
 test('mobile navigation traps focus, closes on Escape, and follows anchors', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
