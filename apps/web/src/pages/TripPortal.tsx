@@ -16,7 +16,7 @@ export function TripPortalView({ data, preview = false, download, upload, refres
   const [error, setError] = useState(''); const [downloading, setDownloading] = useState('')
   const { booking, brand, payments } = data
   const outstanding = data.travellers.flatMap(t => t.documents).filter(d => d.can_upload).length
-  return <div className="public-theme"><div className="trip-portal" style={{ '--trip-accent': brand.color } as CSSProperties}>
+  return <div className="trip-portal" style={{ '--trip-accent': brand.color } as CSSProperties}>
     <header className="trip-masthead"><div className="trip-brand">{brand.logo_url ? <img src={brand.logo_url} alt="" referrerPolicy="no-referrer"/> : <Compass size={28}/>}<strong>{brand.name}</strong></div><span>Your trip companion</span></header>
     <main className="trip-main">
       <section id="trip-overview" className="trip-cover"><p className="trip-eyebrow">{booking.number} · {title(booking.status)}</p><h1>{booking.destination}</h1><p className="trip-dates">{date(booking.arrival_date)} <span>—</span> {date(booking.departure_date)}</p><div className="trip-cover-bottom"><span>{booking.adults + booking.children} travellers · Revision {booking.revision}</span>{refresh && <button className="trip-text-button" onClick={refresh}><RefreshCw size={14}/> Refresh trip</button>}</div></section>
@@ -34,7 +34,7 @@ export function TripPortalView({ data, preview = false, download, upload, refres
       <section id="trip-passengers" className="trip-section trip-passengers"><p className="trip-eyebrow">BEFORE YOU GO</p><h2>Passengers & documents</h2><p>Passenger details are maintained by your agency. Contact them if a name needs correcting.</p>{data.travellers.length === 0 && <p>Your agency will add your passenger list here.</p>}<div className="trip-passenger-grid">{data.travellers.map(t => <article key={t.id} className="trip-passenger"><header><strong>{t.name}</strong><span>{title(t.type)}</span></header>{t.documents.length === 0 && <p>No documents requested.</p>}{t.documents.map(d => <DocumentUpload key={d.id} document={d} preview={preview} upload={upload}/>)}</article>)}</div><p className="trip-note">PDF, JPEG, PNG or WebP · Up to 10 MiB per file. Your agency reviews each upload. Identity documents can only be downloaded by authorised staff.</p></section>
       <footer className="trip-footer">Prepared by {brand.name}<span>Made with TravCRM</span></footer>
     </main>
-  </div></div>
+  </div>
 }
 export default function TripPortal() {
   const id = window.location.pathname.split('/')[2] || ''
