@@ -1,10 +1,14 @@
 import { api, publicApi, supabase } from './api'
 
+export type GuidePhoto = { id: string; url: string; caption: string; credit: string; source_url: string; license: string; license_url: string }
+export type GuidePlace = { id: string; name: string; description: string; notes: string; map_query: string; photo_ids: string[] }
+export type DestinationGuide = { id: string; title: string; introduction: string; cover_photo_id: string; photos: GuidePhoto[]; attractions: GuidePlace[]; food: GuidePlace[]; nearby: GuidePlace[]; sources: {title: string; url: string}[] }
 export type PortalDocument = { id: string; type: string; status: string; reason: string; can_upload: boolean }
 export type PortalResponse = {
   brand: { name: string; color: string; logo_url: string }
-  booking: { number: string; destination: string; arrival_date: string; departure_date: string; status: string; revision: number; adults: number; children: number }
-  itinerary: { day: number; name: string; description: string; location: string }[]
+  booking: { timezone?: string; number: string; destination: string; arrival_date: string; departure_date: string; status: string; revision: number; adults: number; children: number }
+  guides?: DestinationGuide[]
+  itinerary: { day: number; date?: string; guide_id?: string | null; name: string; description: string; location: string }[]
   stays: { night: number; name: string; location: string; room_type: string; meal_plan: string }[]
   transport: { vehicle_type: string; pickup: string; dropoff: string; days: { day: number; destination: string; pickup: string; dropoff: string }[] } | null
   inclusions: string; exclusions: string
