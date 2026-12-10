@@ -1,0 +1,714 @@
+[
+  {
+    "title": "Srinagar",
+    "introduction": "Lakes, garden terraces and hillside landmarks give Srinagar its rhythm. Browse a few places around the city, then return to the confirmed plan for your day.",
+    "cover_photo_id": "dal-lake",
+    "attractions": [
+      {
+        "id": "dal-lake",
+        "name": "Dal Lake",
+        "description": "Houseboats and shikaras line Srinagar’s best-known lake.",
+        "notes": "A boat ride is optional unless confirmed in your itinerary. Agree the route and fare before boarding.",
+        "map_query": "Dal Lake Srinagar",
+        "photo_ids": [
+          "dal-lake"
+        ]
+      },
+      {
+        "id": "nishat-bagh",
+        "name": "Nishat Bagh",
+        "description": "A terraced Mughal garden beside Dal Lake.",
+        "notes": "Allow for outdoor walking and steps; check current entry arrangements locally.",
+        "map_query": "Nishat Bagh Srinagar",
+        "photo_ids": [
+          "nishat-bagh"
+        ]
+      },
+      {
+        "id": "shalimar-bagh",
+        "name": "Shalimar Bagh",
+        "description": "Water channels and garden terraces mark this Mughal-era landscape.",
+        "notes": "Seasonal planting changes the view. Confirm entry arrangements before visiting.",
+        "map_query": "Shalimar Bagh Srinagar",
+        "photo_ids": [
+          "shalimar-bagh"
+        ]
+      },
+      {
+        "id": "shankaracharya",
+        "name": "Shankaracharya Temple",
+        "description": "A hilltop temple overlooking Srinagar.",
+        "notes": "Expect steps. Ask your agency about current access and photography rules.",
+        "map_query": "Shankaracharya Temple Srinagar",
+        "photo_ids": [
+          "shankaracharya"
+        ]
+      }
+    ],
+    "nearby": [
+      {
+        "id": "nigeen-lake",
+        "name": "Nigeen Lake",
+        "description": "Another of Srinagar’s lakes, with boats and waterside views.",
+        "notes": "Choose a permitted public access point. Any boat service is a separate arrangement.",
+        "map_query": "Nigeen Lake Srinagar",
+        "photo_ids": [
+          "nigeen-lake"
+        ]
+      },
+      {
+        "id": "pari-mahal",
+        "name": "Pari Mahal",
+        "description": "Terraces and historic arches on the hillside above the lake.",
+        "notes": "Check access before setting out; paths and steps may be uneven.",
+        "map_query": "Pari Mahal Srinagar",
+        "photo_ids": [
+          "pari-mahal"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "title": "Srinagar district — places of interest",
+        "url": "https://srinagar.nic.in/places-of-interest/"
+      },
+      {
+        "title": "Directorate of Tourism Kashmir — cuisine",
+        "url": "https://www.kashmirtourismofficial.com/srinagar.html"
+      }
+    ],
+    "food": [
+      {
+        "id": "kahwa",
+        "name": "Kashmiri kahwa",
+        "description": "A fragrant Kashmiri tea, often prepared with spices and nuts.",
+        "notes": "Ask about ingredients and nut allergies. Your host can suggest a local tea stop.",
+        "map_query": "Kashmiri kahwa Srinagar Jammu and Kashmir",
+        "photo_ids": [
+          "kahwa"
+        ]
+      },
+      {
+        "id": "rogan-josh",
+        "name": "Rogan josh",
+        "description": "A Kashmiri meat dish associated with the region’s wazwan tradition.",
+        "notes": "Ask about the meat, spice level and dietary requirements before ordering. Availability varies by kitchen.",
+        "map_query": "Kashmiri food Srinagar Jammu and Kashmir",
+        "photo_ids": [
+          "rogan-josh"
+        ]
+      }
+    ],
+    "photos": [
+      {
+        "id": "dal-lake",
+        "path": "/destination-guides/dal-lake.webp",
+        "caption": "Houseboats on Dal Lake, Srinagar",
+        "credit": "Dashrathgoyal85",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Dal_Lake,_Srinagar,_Jammu_and_Kashmir.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "nishat-bagh",
+        "path": "/destination-guides/nishat-bagh.webp",
+        "caption": "Fountains at Nishat Bagh",
+        "credit": "Nishkamrazdan",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Nishat_Bagh.JPG",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "shalimar-bagh",
+        "path": "/destination-guides/shalimar-bagh.webp",
+        "caption": "Shalimar Bagh, photographed in 2013",
+        "credit": "Billjones94",
+        "source_url": "https://commons.wikimedia.org/wiki/File:A_view_of_Shalimar_Bagh,_Srinagar,_in_2013.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "shankaracharya",
+        "path": "/destination-guides/shankaracharya.webp",
+        "caption": "Shankaracharya Temple in summer",
+        "credit": "Sanu N",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Shankaracharya_Temple_summer_view.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "nigeen-lake",
+        "path": "/destination-guides/nigeen-lake.webp",
+        "caption": "A boat on Nigeen Lake",
+        "credit": "Fjdelisle",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Nagin_Lake_(Srinagar).jpg",
+        "license": "CC BY 3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0"
+      },
+      {
+        "id": "pari-mahal",
+        "path": "/destination-guides/pari-mahal.webp",
+        "caption": "Pari Mahal, Srinagar",
+        "credit": "Vinay Parepalli",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Pari_Mahal,_Srinagar.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "kahwa",
+        "path": "/destination-guides/kahwa.webp",
+        "caption": "Kashmiri kahwa tea",
+        "credit": "Gannu03",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Kashmiri_Kahwa_(11581).jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "rogan-josh",
+        "path": "/destination-guides/rogan-josh.webp",
+        "caption": "Rogan josh, a Kashmiri meat dish",
+        "credit": "Kajori.p",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Mutton_Rogan_Josh_curry.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "title": "Gulmarg",
+    "introduction": "Meadows and mountain slopes surround Gulmarg. Combine a look at the landscape with its small heritage landmarks; mountain activities depend on conditions and separate arrangements.",
+    "cover_photo_id": "gulmarg-meadows",
+    "attractions": [
+      {
+        "id": "gulmarg-gondola",
+        "name": "Gulmarg Gondola",
+        "description": "A cable car journey above the slopes around Gulmarg.",
+        "notes": "Tickets, weather and operating conditions must be checked separately. A guide suggestion is not a reservation.",
+        "map_query": "Gulmarg Gondola",
+        "photo_ids": [
+          "gulmarg-gondola"
+        ]
+      },
+      {
+        "id": "gulmarg-meadows",
+        "name": "Gulmarg meadows",
+        "description": "Open meadow scenery framed by the surrounding mountains.",
+        "notes": "Stay on permitted paths. Snow cover and ground conditions vary with the season.",
+        "map_query": "Gulmarg Jammu and Kashmir",
+        "photo_ids": [
+          "gulmarg-meadows"
+        ]
+      },
+      {
+        "id": "st-marys-church",
+        "name": "St Mary’s Church",
+        "description": "A stone church near Gulmarg’s golf course.",
+        "notes": "Respect worshippers and check visitor access locally.",
+        "map_query": "St Marys Church Gulmarg",
+        "photo_ids": [
+          "st-marys-church"
+        ]
+      },
+      {
+        "id": "maharani-temple",
+        "name": "Maharani Temple",
+        "description": "A temple landmark on a small hill in Gulmarg.",
+        "notes": "The gallery photograph dates from April 2023. Ask your agency about current access.",
+        "map_query": "Maharani Temple Gulmarg",
+        "photo_ids": [
+          "maharani-temple"
+        ]
+      }
+    ],
+    "nearby": [
+      {
+        "id": "tangmarg",
+        "name": "Tangmarg",
+        "description": "A town on the approach to Gulmarg, with local shops.",
+        "notes": "Ask your driver about a suitable stopping point. Purchases and detours are optional.",
+        "map_query": "Tangmarg Jammu and Kashmir",
+        "photo_ids": [
+          "tangmarg"
+        ]
+      },
+      {
+        "id": "baba-reshi",
+        "name": "Baba Reshi shrine",
+        "description": "A Sufi shrine in the area below Gulmarg.",
+        "notes": "Dress respectfully, follow local customs and ask before taking photographs.",
+        "map_query": "Baba Reshi shrine Gulmarg",
+        "photo_ids": [
+          "baba-reshi"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "title": "Incredible India — Gulmarg",
+        "url": "https://www.incredibleindia.gov.in/en/jammu-and-kashmir/gulmarg"
+      },
+      {
+        "title": "J&K Dharmarth Trust — Maharani Temple",
+        "url": "https://www.jkdharmarthtrust.org/MharaniTemple.aspx"
+      },
+      {
+        "title": "Directorate of Tourism Kashmir — cuisine",
+        "url": "https://www.kashmirtourismofficial.com/srinagar.html"
+      }
+    ],
+    "food": [
+      {
+        "id": "kahwa",
+        "name": "Kashmiri kahwa",
+        "description": "A fragrant Kashmiri tea, often prepared with spices and nuts.",
+        "notes": "Ask about ingredients and nut allergies. Your host can suggest a local tea stop.",
+        "map_query": "Kashmiri kahwa Gulmarg Jammu and Kashmir",
+        "photo_ids": [
+          "kahwa"
+        ]
+      },
+      {
+        "id": "rogan-josh",
+        "name": "Rogan josh",
+        "description": "A Kashmiri meat dish associated with the region’s wazwan tradition.",
+        "notes": "Ask about the meat, spice level and dietary requirements before ordering. Availability varies by kitchen.",
+        "map_query": "Kashmiri food Gulmarg Jammu and Kashmir",
+        "photo_ids": [
+          "rogan-josh"
+        ]
+      }
+    ],
+    "photos": [
+      {
+        "id": "gulmarg-gondola",
+        "path": "/destination-guides/gulmarg-gondola.webp",
+        "caption": "Gulmarg Gondola above the mountain slopes",
+        "credit": "Dr. Moumita Sahana",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Gondola_or_Cable_car_at_Gulmarg,_Kashmir,_India.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "gulmarg-meadows",
+        "path": "/destination-guides/gulmarg-meadows.webp",
+        "caption": "Green meadows at Gulmarg",
+        "credit": "Mr. Debapriya Hore",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Lush_green_meadows_of_Gulmarg,_J%26K,_India.jpg",
+        "license": "CC0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+      },
+      {
+        "id": "st-marys-church",
+        "path": "/destination-guides/st-marys-church.webp",
+        "caption": "St Mary’s Church, Gulmarg",
+        "credit": "Deepank Ranka",
+        "source_url": "https://commons.wikimedia.org/wiki/File:St._Mary%27s_Church,_Gulmarg.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "maharani-temple",
+        "path": "/destination-guides/maharani-temple.webp",
+        "caption": "Maharani Temple, photographed in April 2023",
+        "credit": "Vinayaraj",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Maharani_Temple,_Gulmarg.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "tangmarg",
+        "path": "/destination-guides/tangmarg.webp",
+        "caption": "Shops in Tangmarg, photographed in April 2023",
+        "credit": "Vinayaraj",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Srinagar_to_Gulmarg_-_vrvvkbjk2k23iph_(4).jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "baba-reshi",
+        "path": "/destination-guides/baba-reshi.webp",
+        "caption": "Baba Reshi shrine near Gulmarg",
+        "credit": "Harvinder Chandigarh",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Baba_Reshi_shrine_01.jpg",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0"
+      },
+      {
+        "id": "kahwa",
+        "path": "/destination-guides/kahwa.webp",
+        "caption": "Kashmiri kahwa tea",
+        "credit": "Gannu03",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Kashmiri_Kahwa_(11581).jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "rogan-josh",
+        "path": "/destination-guides/rogan-josh.webp",
+        "caption": "Rogan josh, a Kashmiri meat dish",
+        "credit": "Kajori.p",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Mutton_Rogan_Josh_curry.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "title": "Pahalgam",
+    "introduction": "The Lidder River runs through Pahalgam’s valley setting. Explore the town at your own pace or discuss a nearby valley excursion with your agency.",
+    "cover_photo_id": "pahalgam-valley",
+    "attractions": [
+      {
+        "id": "lidder-river",
+        "name": "Lidder riverside",
+        "description": "River scenery through the Pahalgam valley.",
+        "notes": "Use designated paths and keep clear of the current. This is a viewing suggestion, not a water activity.",
+        "map_query": "Lidder River Pahalgam",
+        "photo_ids": [
+          "lidder-river"
+        ]
+      },
+      {
+        "id": "mamleshwar",
+        "name": "Mamleshwar Temple",
+        "description": "A small historic temple in the Pahalgam area.",
+        "notes": "Follow local worship and photography customs. Ask about access before visiting.",
+        "map_query": "Mamleshwar Temple Pahalgam",
+        "photo_ids": [
+          "mamleshwar"
+        ]
+      },
+      {
+        "id": "pahalgam-market",
+        "name": "Pahalgam town & crafts",
+        "description": "Browse the town’s shops for Kashmiri crafts.",
+        "notes": "The photograph shows a town road, not a recommended shop. Check materials and prices with each seller.",
+        "map_query": "Pahalgam market Jammu and Kashmir",
+        "photo_ids": [
+          "pahalgam-market"
+        ]
+      },
+      {
+        "id": "pahalgam-valley",
+        "name": "Valley views",
+        "description": "Forest and mountain scenery around the town.",
+        "notes": "Ask your agency for a permitted viewpoint suitable for your group. No trek or excursion is included by this suggestion.",
+        "map_query": "Pahalgam Jammu and Kashmir",
+        "photo_ids": [
+          "pahalgam-valley"
+        ]
+      }
+    ],
+    "nearby": [
+      {
+        "id": "aru-valley",
+        "name": "Aru Valley",
+        "description": "A village and valley excursion from Pahalgam.",
+        "notes": "Confirm current access and local transport arrangements before adding a visit.",
+        "map_query": "Aru Valley Pahalgam",
+        "photo_ids": [
+          "aru-valley"
+        ]
+      },
+      {
+        "id": "betaab-valley",
+        "name": "Betaab Valley",
+        "description": "A valley landscape associated with the film Betaab.",
+        "notes": "Check current access and local transport with your agency; this excursion is optional.",
+        "map_query": "Betaab Valley Pahalgam",
+        "photo_ids": [
+          "betaab-valley"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "title": "Incredible India — Pahalgam",
+        "url": "https://www.incredibleindia.gov.in/en/jammu-and-kashmir/pahalgam"
+      },
+      {
+        "title": "Incredible India — Aru",
+        "url": "https://www.incredibleindia.gov.in/en/rural-tourism/aru"
+      },
+      {
+        "title": "Directorate of Tourism Kashmir — cuisine",
+        "url": "https://www.kashmirtourismofficial.com/srinagar.html"
+      }
+    ],
+    "food": [
+      {
+        "id": "kahwa",
+        "name": "Kashmiri kahwa",
+        "description": "A fragrant Kashmiri tea, often prepared with spices and nuts.",
+        "notes": "Ask about ingredients and nut allergies. Your host can suggest a local tea stop.",
+        "map_query": "Kashmiri kahwa Pahalgam Jammu and Kashmir",
+        "photo_ids": [
+          "kahwa"
+        ]
+      },
+      {
+        "id": "rogan-josh",
+        "name": "Rogan josh",
+        "description": "A Kashmiri meat dish associated with the region’s wazwan tradition.",
+        "notes": "Ask about the meat, spice level and dietary requirements before ordering. Availability varies by kitchen.",
+        "map_query": "Kashmiri food Pahalgam Jammu and Kashmir",
+        "photo_ids": [
+          "rogan-josh"
+        ]
+      }
+    ],
+    "photos": [
+      {
+        "id": "lidder-river",
+        "path": "/destination-guides/lidder-river.webp",
+        "caption": "The Lidder River at Pahalgam",
+        "credit": "Slyronit",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Lidder_at_Pahalgam.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "pahalgam-market",
+        "path": "/destination-guides/pahalgam-market.webp",
+        "caption": "The Pahalgam–Aru road in Pahalgam town",
+        "credit": "Vinayaraj",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Srinagar_to_Pahalgam_-_vrvvkbjk2k23iph_(360).jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "mamleshwar",
+        "path": "/destination-guides/mamleshwar.webp",
+        "caption": "Mamleshwar Temple, Pahalgam",
+        "credit": "Itzseoprasoon",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Mamaleshwar_Temple_-_Pahalgam,_Kashmir.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "pahalgam-valley",
+        "path": "/destination-guides/pahalgam-valley.webp",
+        "caption": "Morning in the Pahalgam valley",
+        "credit": "Billjones94",
+        "source_url": "https://commons.wikimedia.org/wiki/File:A_view_of_Pahalgam_valley.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "aru-valley",
+        "path": "/destination-guides/aru-valley.webp",
+        "caption": "Aru Valley near Pahalgam",
+        "credit": "Debashritaiitmandi",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Aru_Valley_JK.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "betaab-valley",
+        "path": "/destination-guides/betaab-valley.webp",
+        "caption": "Betaab Valley, Pahalgam",
+        "credit": "ThePoeticFrame",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Betaab_Valley,_Pahalgam,_Kashmir.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "kahwa",
+        "path": "/destination-guides/kahwa.webp",
+        "caption": "Kashmiri kahwa tea",
+        "credit": "Gannu03",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Kashmiri_Kahwa_(11581).jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "rogan-josh",
+        "path": "/destination-guides/rogan-josh.webp",
+        "caption": "Rogan josh, a Kashmiri meat dish",
+        "credit": "Kajori.p",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Mutton_Rogan_Josh_curry.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "title": "Sonamarg",
+    "introduction": "Mountain meadows and the Sind River shape Sonamarg. Take in the scenery from permitted visitor areas and ask your agency about conditions before planning extra excursions.",
+    "cover_photo_id": "sonamarg-meadows",
+    "attractions": [
+      {
+        "id": "sonamarg-meadows",
+        "name": "Sonamarg meadows",
+        "description": "Open meadow scenery below the surrounding peaks.",
+        "notes": "Use permitted paths; check local conditions and carry a layer for changing weather.",
+        "map_query": "Sonamarg Jammu and Kashmir",
+        "photo_ids": [
+          "sonamarg-meadows"
+        ]
+      },
+      {
+        "id": "sind-river",
+        "name": "Sind River views",
+        "description": "The Sind River runs through the Sonamarg landscape.",
+        "notes": "View from established paths away from the water. This suggestion does not include rafting or fishing.",
+        "map_query": "Sind River Sonamarg",
+        "photo_ids": [
+          "sind-river"
+        ]
+      },
+      {
+        "id": "thajiwas",
+        "name": "Thajiwas Glacier area",
+        "description": "A mountain and glacier excursion associated with Sonamarg.",
+        "notes": "Access is subject to local restrictions and conditions. Ask your agency before arranging a guide, pony or walk.",
+        "map_query": "Thajiwas Glacier Sonamarg",
+        "photo_ids": [
+          "thajiwas"
+        ]
+      },
+      {
+        "id": "sonamarg-town",
+        "name": "Landscape photography",
+        "description": "River and mountain views around Sonamarg.",
+        "notes": "Use permitted stopping places and ask before photographing people. Do not stop on the road for photographs.",
+        "map_query": "Sonamarg Jammu and Kashmir",
+        "photo_ids": [
+          "sonamarg-town"
+        ]
+      }
+    ],
+    "nearby": [
+      {
+        "id": "gagangir",
+        "name": "Gagangir",
+        "description": "A settlement in the valley on the approach to Sonamarg.",
+        "notes": "Ask your driver about a permitted stop. Access and road conditions should be checked locally.",
+        "map_query": "Gagangir Jammu and Kashmir",
+        "photo_ids": [
+          "gagangir"
+        ]
+      },
+      {
+        "id": "baltal",
+        "name": "Baltal valley",
+        "description": "A valley near Sonamarg associated with the Amarnath pilgrimage.",
+        "notes": "Access may be controlled, particularly during pilgrimage periods. Confirm requirements before travelling.",
+        "map_query": "Baltal Jammu and Kashmir",
+        "photo_ids": [
+          "baltal"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "title": "Ganderbal district — Sonamarg",
+        "url": "https://ganderbal.nic.in/tourist-place/sonamarg/"
+      },
+      {
+        "title": "J&K Tourism policy — Gagangir / Sonamarg",
+        "url": "https://jammutourism.gov.in/pdf/TP2020.pdf"
+      },
+      {
+        "title": "Directorate of Tourism Kashmir — cuisine",
+        "url": "https://www.kashmirtourismofficial.com/srinagar.html"
+      }
+    ],
+    "food": [
+      {
+        "id": "kahwa",
+        "name": "Kashmiri kahwa",
+        "description": "A fragrant Kashmiri tea, often prepared with spices and nuts.",
+        "notes": "Ask about ingredients and nut allergies. Your host can suggest a local tea stop.",
+        "map_query": "Kashmiri kahwa Sonamarg Jammu and Kashmir",
+        "photo_ids": [
+          "kahwa"
+        ]
+      },
+      {
+        "id": "rogan-josh",
+        "name": "Rogan josh",
+        "description": "A Kashmiri meat dish associated with the region’s wazwan tradition.",
+        "notes": "Ask about the meat, spice level and dietary requirements before ordering. Availability varies by kitchen.",
+        "map_query": "Kashmiri food Sonamarg Jammu and Kashmir",
+        "photo_ids": [
+          "rogan-josh"
+        ]
+      }
+    ],
+    "photos": [
+      {
+        "id": "sonamarg-meadows",
+        "path": "/destination-guides/sonamarg-meadows.webp",
+        "caption": "A mountain meadow at Sonamarg",
+        "credit": "Rohit Sharma",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Mountain_Meadow_in_Sonamarg,_Kashmir,_India.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "sind-river",
+        "path": "/destination-guides/sind-river.webp",
+        "caption": "Horses beside the Sind River at Sonamarg",
+        "credit": "Madhrakangri",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Horse_and_foal_on_bank_of_river_sindh.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "thajiwas",
+        "path": "/destination-guides/thajiwas.webp",
+        "caption": "Thajiwas Glacier near Sonamarg, June 2026",
+        "credit": "Madhrakangri",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Thajiwas_Glacier_at_Sonmarg,_June_2026.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "sonamarg-town",
+        "path": "/destination-guides/sonamarg-town.webp",
+        "caption": "River and mountain scenery at Sonamarg",
+        "credit": "Harshruti",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Sonamarg_1.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "gagangir",
+        "path": "/destination-guides/gagangir.webp",
+        "caption": "Trees and mountains near Gagangir",
+        "credit": "Vikrantdhiman189381",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Gagangear_(Kashmir).jpg",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0"
+      },
+      {
+        "id": "baltal",
+        "path": "/destination-guides/baltal.webp",
+        "caption": "Baltal camping ground in the Sind Valley",
+        "credit": "Nckumbhkar",
+        "source_url": "https://commons.wikimedia.org/wiki/File:BaltalAmarnath.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "kahwa",
+        "path": "/destination-guides/kahwa.webp",
+        "caption": "Kashmiri kahwa tea",
+        "credit": "Gannu03",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Kashmiri_Kahwa_(11581).jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "rogan-josh",
+        "path": "/destination-guides/rogan-josh.webp",
+        "caption": "Rogan josh, a Kashmiri meat dish",
+        "credit": "Kajori.p",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Mutton_Rogan_Josh_curry.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  }
+]

@@ -1,3 +1,4 @@
+import { bookingTimezone, dayDate } from './guide-data.js'
 import { createHash, timingSafeEqual } from 'node:crypto'
 
 type Row = Record<string, any>
@@ -37,8 +38,8 @@ export function portalProjection(booking: Row, settings: Row, companyName: strin
   const snapshot = booking.snapshot || {}
   return {
     brand: { name: text(settings.brand_name) || companyName, color: /^#[a-f0-9]{6}$/i.test(settings.document_color) ? settings.document_color : '#C084FC', logo_url: '' },
-    booking: { number: text(booking.booking_number), destination: text(booking.destination), arrival_date: text(booking.arrival_date), departure_date: text(booking.departure_date), status: text(booking.status), revision: Number(booking.revision), adults: Number(booking.adults), children: Number(booking.children) },
-    itinerary: (snapshot.itinerary || []).map((day: Row, i: number) => ({ day: i + 1, name: text(day.name), description: text(day.description), location: text(day.location) })),
+    booking: { timezone: bookingTimezone(booking.timezone || snapshot.timezone), number: text(booking.booking_number), destination: text(booking.destination), arrival_date: text(booking.arrival_date), departure_date: text(booking.departure_date), status: text(booking.status), revision: Number(booking.revision), adults: Number(booking.adults), children: Number(booking.children) },
+    itinerary: (snapshot.itinerary || []).map((day: Row, i: number) => ({ day: i + 1, date: dayDate(booking.arrival_date, i), guide_id: null as string | null, name: text(day.name), description: text(day.description), location: text(day.location) })),
     stays: (snapshot.stays || []).map((stay: Row, i: number) => ({ night: i + 1, name: text(stay.name), location: text(stay.location), room_type: text(stay.room_type), meal_plan: text(stay.meal_plan) || 'CPAI' })),
     transport: snapshot.transport?.included ? { vehicle_type: text(snapshot.transport.vehicle_type), pickup: text(snapshot.pickup), dropoff: text(snapshot.dropoff), days: (snapshot.transport.days || []).map((day: Row, i: number) => ({ day: i + 1, destination: text(day.destination), pickup: text(day.pickup), dropoff: text(day.dropoff) })) } : null,
     inclusions: text(snapshot.inclusions), exclusions: text(snapshot.exclusions),

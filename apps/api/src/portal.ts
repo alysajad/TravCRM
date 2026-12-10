@@ -3,6 +3,7 @@ import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { z } from 'zod'
 import { admin, audit, companyEntitlements, env, HttpError, requirePermission, unwrap } from './core.js'
+import { portalGuides } from './guides.js'
 import { recordPdf } from './pdf.js'
 import { effectiveDocumentStatus, hashPortalToken, matchesPortalFile, portalCompanyAvailable, portalExpiry, portalFileTypes, portalMaxFileSize, portalProjection, portalVoucherPayload, validPortalToken, visibleVouchers } from './portal-data.js'
 
@@ -35,7 +36,7 @@ export async function registerPortal(app: FastifyInstance, db: SupabaseClient = 
     if (!z.uuid().safeParse(publicId).success) throw unavailable()
     const token = request.headers.authorization?.replace(/^Bearer /, '') || ''
     const link = unwrap(await db.from('booking_portal_links').select('*').eq('id', publicId).maybeSingle())
-    if (!validPortalToken(token, link.token_hash) || link.revoked_at || Date.parse(link.expires_at) <= Date.now()) throw unavailable()
+    if (!link || !validPortalToken(token, link.token_hash) || link.revoked_at || Date.parse(link.expires_at) <= Date.now()) throw unavailable()
     throttle(`link:${link.id}`, request.method === 'GET' ? 120 : 30)
     const { company, entitlements } = await activeCompany(link.company_id)
     const booking = unwrap(await db.from('bookings').select('*').eq('company_id', link.company_id).eq('id', link.booking_id).single())
@@ -70,7 +71,12 @@ export async function registerPortal(app: FastifyInstance, db: SupabaseClient = 
       const signed = await db.storage.from('crm-private').createSignedUrl(settings.logo_path, 300)
       result.brand.logo_url = signed.data?.signedUrl || ''
     }
-    return result
+    const guideData = await portalGuides(db, booking).catch(() => {
+      app.log.warn('Destination guides unavailable; serving confirmed itinerary without guides')
+      return { guides: [], references: [] as (string | undefined)[] }
+    })
+    result.itinerary.forEach((day: { guide_id: string | null }, i: number) => { day.guide_id = guideData.references[i] || null })
+    return { ...result, guides: guideData.guides }
   }
   async function voucher(booking: Row, documentId: string, reply: FastifyReply) {
     const documents = await list('booking_documents', booking.company_id, 'booking_id', booking.id)

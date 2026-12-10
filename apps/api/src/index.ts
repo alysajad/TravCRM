@@ -12,6 +12,7 @@ import { registerPlatform } from './platform.js'
 import { registerBookings } from './bookings.js'
 import { registerOperations, runOperationsJob } from './operations.js'
 import { registerClients } from './clients.js'
+import { registerGuides } from './guides.js'
 import { registerCatalog } from './catalog.js'
 import { registerPortal, cleanupPortalUploads } from './portal.js'
 
@@ -41,6 +42,7 @@ await app.register(async api => {
   await registerRecords(api)
   await registerClients(api)
   await registerCatalog(api)
+  await registerGuides(api)
   await registerQuotes(api)
   await registerBookings(api)
   await registerPortal(api)
