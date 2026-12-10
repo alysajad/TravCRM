@@ -3,9 +3,11 @@ import { PDFDocument, StandardFonts, clip, endPath, popGraphicsState, pushGraphi
 import fontkit from '@pdf-lib/fontkit'
 import { readFile } from 'node:fs/promises'
 import { admin } from './core.js'
+import { pdfText } from './pdf-text.js'
+import { questPdf } from './quest-pdf.js'
 
 type Json = Record<string, any>
-type Template = 'elegant' | 'modern' | 'compact' | 'journey' | 'expedition' | 'brochure'
+type Template = 'elegant' | 'modern' | 'compact' | 'journey' | 'expedition' | 'brochure' | 'quest'
 const pageWidth = 595
 const pageHeight = 842
 const ink = rgb(74 / 255, 58 / 255, 82 / 255)
@@ -22,7 +24,7 @@ function color(value: unknown, fallback = accent) {
 const raw = (value: unknown) => String(value ?? '').replace(/[\x00-\x08\x0B-\x1F]/g, '')
 const money = (value: unknown) => `INR ${Number(value || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
 
-class Document {
+export class Document {
   pdf!: PDFDocument
   page!: PDFPage
   font!: PDFFont
@@ -51,7 +53,7 @@ class Document {
     const source = raw(value)
     const font = /[\u0900-\u097F]/.test(source) ? this.devanagari : display ? this.display : strong ? this.bold : this.font
     const characters = new Set(font.getCharacterSet())
-    return { font, value: Array.from(source).map(char => characters.has(char.codePointAt(0)!) ? char : '?').join('') }
+    return { font, value: pdfText(source, characters) }
   }
 
   newPage(background = rgb(1, 1, 1)) {
@@ -386,7 +388,8 @@ export async function quotePdf(input: Json, settings: Json, fallbackName: string
   const quote = await enrichQuote(input)
   const d = new Document(); await d.init(settings)
   const template: Template = settings.document_template || 'elegant'
-  if (template === 'journey') await journeyPdf(d, quote, settings)
+  if (template === 'quest') await questPdf(d, quote, { ...settings, brand_name: settings.brand_name || fallbackName })
+  else if (template === 'journey') await journeyPdf(d, quote, settings)
   else if (template === 'expedition') await expeditionPdf(d, quote, settings)
   else if (template === 'brochure') await brochurePdf(d, quote, settings)
   else await standardPdf(d, quote, settings, fallbackName)

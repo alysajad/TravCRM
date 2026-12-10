@@ -363,3 +363,8 @@ td { color: #726679; border-top-color: #f1eaf3; }
 .catalog-company-card{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:20px;padding:19px 22px;border:1px solid #e4d7e8;border-left:5px solid #a5d8ff;border-radius:15px;background:white}.catalog-company-card h2{margin:2px 0}.catalog-company-card p{margin:0;color:#8d7f93;font-size:.74rem}
 .catalog-review-badge{display:block;width:max-content;max-width:280px;margin-top:5px;padding:3px 7px;border-radius:12px;background:#fff0dc;color:#916126;font-size:.61rem;font-weight:750;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.catalog-review-badge.approved,.catalog-review-badge.merged{background:#e3f3ee;color:#4d8779}.catalog-review-badge.rejected{background:#fbe5ec;color:#a03d60}
 @media(max-width:760px){.catalog-tabs{top:66px}.review-ledger{grid-template-columns:1fr}.review-ledger>aside{border-top:1px solid #e8ddec;border-left:0}.modal-actions.spread,.catalog-company-card{align-items:stretch;flex-direction:column}.modal-actions.spread>span{flex-direction:column}.search-box{min-width:100%}}
+
+/* Travel quest document swatch. */
+.template-choice[data-template="quest"] i{background:linear-gradient(#fbf8f1 0 35%,#163b63 35% 79%,#fbf8f1 79%)}
+.template-choice[data-template="quest"] i:before{content:"";position:absolute;left:12px;top:11px;width:55%;height:13px;background:#163b63}
+.template-choice[data-template="quest"] i:after{content:"";position:absolute;right:8px;bottom:22%;width:28%;height:8px;background:#d94332}

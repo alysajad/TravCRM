@@ -102,7 +102,8 @@ async function prepare(request: Parameters<typeof requirePermission>[0], raw: un
     if (source === 'company' && (!day.day_plan_id || map.get(day.day_plan_id)?.type !== 'day_plan')) throw new HttpError(400, 'A selected day plan is unavailable.')
     if (source === 'catalog' && (!day.day_plan_id || !catalogDays.has(day.day_plan_id) || (!visibleDayIds.has(day.day_plan_id) && !grandfathered.has(day.day_plan_id)))) throw new HttpError(400, 'A selected catalog day plan is unavailable.')
     if (source === 'custom' && (!day.name || !day.description || !day.location)) throw new HttpError(400, 'Custom days need a title, description and location.')
-    if (source === 'custom' && day.image_path && !day.image_path.startsWith(`${ctx.companyId}/`)) throw new HttpError(400, 'Custom day images must belong to this company.')
+    const selectedImage = source === 'catalog' ? catalogDays.get(day.day_plan_id || '')?.image_path : source === 'company' ? map.get(day.day_plan_id || '')?.data?.image_path : null
+    if (day.image_path && day.image_path !== selectedImage && !day.image_path.startsWith(`${ctx.companyId}/`)) throw new HttpError(400, 'Day images must belong to this company or the selected catalog day.')
   }
   for (const stay of value.stays) {
     const source = stay.source || 'company'
@@ -114,7 +115,7 @@ async function prepare(request: Parameters<typeof requirePermission>[0], raw: un
   }
   const itinerary = value.itinerary.map((x, i) => {
     const source = x.source || 'company'; const company = x.day_plan_id ? map.get(x.day_plan_id) : null; const catalog = x.day_plan_id ? catalogDays.get(x.day_plan_id) : null
-    return { day: i + 1, source, day_plan_id: x.day_plan_id || null, name: source === 'custom' ? x.name : source === 'catalog' ? catalog?.title : company?.title, description: source === 'custom' ? x.description : source === 'catalog' ? catalog?.description : company?.data?.description || '', location_id: x.location_id || catalog?.location_id || null, location: x.location || (catalog?.catalog_locations as any)?.name || company?.data?.location || '', image_path: source === 'custom' ? x.image_path || null : source === 'catalog' ? catalog?.image_path || null : company?.data?.image_path || null }
+    return { day: i + 1, source, day_plan_id: x.day_plan_id || null, name: source === 'custom' ? x.name : source === 'catalog' ? catalog?.title : company?.title, description: source === 'custom' ? x.description : source === 'catalog' ? catalog?.description : company?.data?.description || '', location_id: x.location_id || catalog?.location_id || null, location: x.location || (catalog?.catalog_locations as any)?.name || company?.data?.location || '', image_path: x.image_path || (source === 'catalog' ? catalog?.image_path : source === 'company' ? company?.data?.image_path : null) || null }
   })
   if (value.transport.cab_id && map.get(value.transport.cab_id)?.type !== 'cab') throw new HttpError(400, 'The selected cab is unavailable.')
   const stays = value.stays.map((x, i) => {

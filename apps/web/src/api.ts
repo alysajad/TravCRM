@@ -66,13 +66,13 @@ export async function download(path: string, filename: string) {
 async function optimizedPhoto(file: File) {
   if (!['image/jpeg', 'image/png'].includes(file.type) || typeof createImageBitmap === 'undefined') return file
   const image = await createImageBitmap(file, { imageOrientation: 'from-image' })
-  const scale = Math.min(1, 2200 / image.width, 1467 / image.height)
+  const scale = Math.min(1, 4096 / image.width, 4096 / image.height)
   if (scale === 1 && file.type === 'image/jpeg' && file.size < 2 * 1024 * 1024) { image.close(); return file }
   const canvas = document.createElement('canvas'); canvas.width = Math.round(image.width * scale); canvas.height = Math.round(image.height * scale)
   const context = canvas.getContext('2d')
   if (!context) { image.close(); return file }
   context.drawImage(image, 0, 0, canvas.width, canvas.height); image.close()
-  const blob = await new Promise<Blob | null>(resolve => canvas.toBlob(resolve, 'image/jpeg', .86))
+  const blob = await new Promise<Blob | null>(resolve => canvas.toBlob(resolve, 'image/jpeg', .92))
   return blob ? new File([blob], file.name.replace(/\.[^.]+$/, '') + '.jpg', { type: 'image/jpeg' }) : file
 }
 
