@@ -4,7 +4,7 @@ A standalone, single-page B2B SaaS marketing site selling TravCRM software to tr
 
 ## Run locally
 
-Use Node.js 22 or newer. From this folder:
+Use Node.js 22.x. From this folder:
 
 ```sh
 npm ci
@@ -70,12 +70,15 @@ Provider setup: [Resend with Next.js](https://resend.com/docs/send-with-nextjs),
 ## Separate Vercel deployment
 
 1. Create a **new** Vercel project from this repository, with Root Directory **`website`**, Framework **Next.js**, Node **22.x**, install command `npm ci`, and build command `npm run build`.
+   The versioned `website/vercel.json` sets the website framework and build commands and uses the default Next.js output directory. The repository-root `vercel.json` belongs to the Vite CRM and must remain separate. In the website project's Build and Deployment settings, remove any old `@travcrm/web` build command or `apps/web/dist` output override; also leave Include files outside the root directory disabled because this site is self-contained. Root Directory is a dashboard setting and must still be `website`.
 2. Add the environment values above for each applicable environment. Keep preview indexing disabled and use provider credentials appropriate to that environment.
 3. Deploy to a preview URL. Review mobile layouts, example labels, contact links, privacy copy, and branding.
 4. After configuring the verified sender and Turnstile, submit an intentional test request from the actual deployment and confirm receipt at the sales inbox. Inspect Resend delivery status; browser/unit tests mock delivery and do not send mail.
 5. Connect the intended production domain and rebuild with its exact `NEXT_PUBLIC_SITE_URL`. Set `SITE_INDEXABLE=true` only when ready for search engines.
 
 Do not use a static export: the demo endpoint requires the Node runtime. No database migration or changes to the existing CRM’s Vercel/Render projects are required. No hosting project or production deployment is created by this local implementation.
+
+If a deployment reports `No workspaces found: --workspace=@travcrm/web`, it is using the CRM build command. Check the website project's Root Directory and Framework settings above, then deploy the latest `main` commit containing `website/vercel.json`. Retrying an older commit will not include the fix. Successful website logs should run `npm run build` followed by `next build`.
 
 ## Verification
 
