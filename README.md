@@ -56,6 +56,16 @@ Cloudflare Pages is also an option for the static frontend: build from the repos
 
 **Free-tier hosting limits:** Render Free sleeps after 15 minutes idle and blocks outbound SMTP ports 25, 465, and 587, so the current per-company quotation email sender cannot work there. Use it for a pilot without quotation email, move the API to a suitable paid service, or change quotation sending to an HTTPS email provider API. Supabase Auth's SMTP setting is separate from the CRM's per-company quotation SMTP settings. Vercel Hobby is limited to personal, non-commercial use, so it is unsuitable for a commercial CRM. Cloudflare Pages can host the static frontend, but the existing Fastify API is a separate Node service and is not a drop-in Pages deployment.
 
+## Company login and password setup
+
+Creating a company sends a Supabase Auth invitation to its **First admin email**. The recipient opens the email link, sets their password at `/set-password`, and signs in to the CRM with that email and password. No shared or default password is issued. Additional team members receive the same invitation when added under **Team members**.
+
+**Send password setup email** under Team members sends a new invitation to an unconfirmed account, or a password reset email to an existing confirmed account. Users can also select **Forgot password?** on the login screen.
+
+In Supabase Auth, allow `https://travcrm-ten.vercel.app/set-password` as a redirect URL. Configure [custom Auth SMTP](https://supabase.com/docs/guides/auth/auth-smtp) to deliver invitations to customer addresses; the default sender only serves project-team addresses. Auth email settings are separate from each company's quotation-email SMTP settings.
+
+Owner support access uses `X-Company-Id` and `X-Support-Session`. Keep both in the API CORS allowed headers while limiting origins through `WEB_ORIGIN`. The server still validates the support session's owner, company, expiry and revocation. After changing this API configuration, redeploy the Render API as well as the Vercel frontend when applicable.
+
 ## Verification still needed
 
 This repository builds and its local business checks pass. Test company isolation, live email/WhatsApp sends, Facebook leads, and the full journey in staging before using real records. Because the reference ERP was only inspected without changing entries, review each module’s save and document behavior against your business process before production sign-off.

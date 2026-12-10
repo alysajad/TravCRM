@@ -5,3 +5,7 @@
 @media(max-width:640px){.template-row,.custom-entry{grid-template-columns:1fr}.custom-entry.span-2{grid-column:auto}.template-row .button{width:100%}}
 .heading-buttons{display:flex;gap:9px;flex-wrap:wrap}
 .page-loading{min-height:45vh;background:transparent}
+.password-input{display:block;position:relative}
+.password-input input{width:100%;padding-right:44px}
+.password-toggle{position:absolute;right:5px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;border-radius:8px;background:transparent;color:var(--muted);display:grid;place-items:center}
+.password-toggle:hover{background:#f5edf8;color:var(--ink)}

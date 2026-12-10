@@ -103,10 +103,16 @@ export async function registerAdmin(app: FastifyInstance): Promise<void> {
   app.post('/users/:id/resend-invite', async request => {
     const ctx = requirePermission(request, 'users.write')
     const member = unwrap(await ctx.db.from('memberships').select('email').eq('company_id', ctx.companyId).eq('user_id', id(request.params)).single())
-    const { error } = await admin.auth.resend({ type: 'signup', email: member.email, options: { emailRedirectTo: `${env.appUrl.replace(/\/$/, '')}/set-password` } })
+    const { data, error: userError } = await admin.auth.admin.getUserById(id(request.params))
+    if (userError || !data.user) throw new HttpError(400, userError?.message || 'User not found.')
+    const redirectTo = `${env.appUrl.replace(/\/$/, '')}/set-password`
+    const confirmed = Boolean(data.user.email_confirmed_at)
+    const { error } = confirmed
+      ? await admin.auth.resetPasswordForEmail(member.email, { redirectTo })
+      : await admin.auth.admin.inviteUserByEmail(member.email, { redirectTo })
     if (error) throw new HttpError(400, error.message)
     await audit(ctx, 'users.invite.resend', id(request.params))
-    return { ok: true }
+    return { ok: true, message: confirmed ? 'Password reset email sent.' : 'Invitation email sent. Open the link to set a password.' }
   })
 
   app.delete('/users/:id', async request => {

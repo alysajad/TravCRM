@@ -1,5 +1,6 @@
 import Fastify from 'fastify'
 import cors from '@fastify/cors'
+import { corsOptions } from './cors.js'
 import rawBody from 'fastify-raw-body'
 import { authenticate, enforceRouteFeature, env, HttpError } from './core.js'
 import { registerAdmin } from './admin.js'
@@ -15,7 +16,7 @@ import { registerCatalog } from './catalog.js'
 import { registerPortal, cleanupPortalUploads } from './portal.js'
 
 const app = Fastify({ logger: { redact: ['req.headers.authorization', 'req.headers.cookie', 'res.headers["set-cookie"]'] }, bodyLimit: 1024 * 1024 })
-await app.register(cors, { origin: env.webOrigin.split(',').map(x => x.trim()), methods: ['GET', 'HEAD', 'POST', 'PUT', 'PATCH', 'DELETE'], allowedHeaders: ['Content-Type', 'Authorization', 'X-Company-Id'] })
+await app.register(cors, corsOptions(env.webOrigin))
 await app.register(rawBody, { global: false, encoding: 'utf8', runFirst: true })
 app.setErrorHandler((error, request, reply) => {
   const fault = error as Error & { statusCode?: number }
