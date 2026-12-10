@@ -1,0 +1,32 @@
+@font-face {
+  font-family: 'TravCRM Brand';
+  src: url('../assets/host-grotesk-latin-wght-normal.woff2') format('woff2');
+  font-weight: 300 800;
+  font-display: swap;
+}
+
+.travcrm-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #1e1e20;
+  font-family: 'TravCRM Brand', Arial, sans-serif;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -.8px;
+  white-space: nowrap;
+}
+.travcrm-brand-mark {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex: none;
+  border-radius: 4px;
+  background: #1e1e20;
+  color: #fff;
+}
+.travcrm-brand-period { color: #5140ff; }
+.auth-panel > .travcrm-brand { margin-bottom: 32px; }
+.choice-card > .travcrm-brand { margin-bottom: 22px; }
