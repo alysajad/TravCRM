@@ -24,13 +24,13 @@ type Dashboard = {
 }
 
 const stages = [
-  { name: 'Pending', color: '#C084FC' },
-  { name: 'Contacted', color: '#A5D8FF' },
-  { name: 'Interested', color: '#9360C9' },
-  { name: 'Quoted', color: '#7ABCEB' },
-  { name: 'Confirmed', color: '#6D4C82' },
-  { name: 'Completed', color: '#4A3A52' },
-  { name: 'Cancelled', color: '#DAC8E5' }
+  { name: 'Pending', color: 'var(--status-pending)' },
+  { name: 'Contacted', color: 'var(--status-contacted)' },
+  { name: 'Interested', color: 'var(--status-interested)' },
+  { name: 'Quoted', color: 'var(--status-quoted)' },
+  { name: 'Confirmed', color: 'var(--status-confirmed)' },
+  { name: 'Completed', color: 'var(--status-completed)' },
+  { name: 'Cancelled', color: 'var(--status-cancelled)' }
 ]
 
 export default function DashboardPage({ me }: { me: Me }) {
@@ -46,7 +46,7 @@ export default function DashboardPage({ me }: { me: Me }) {
     stop += portion
     return portion ? [`${stage.color} ${start}% ${stop}%`] : []
   })
-  const ring = total ? `conic-gradient(${slices.join(', ')})` : 'conic-gradient(#E9DCEE 0 100%)'
+  const ring = total ? `conic-gradient(${slices.join(', ')})` : 'conic-gradient(var(--line) 0 100%)'
   const max = Math.max(1, ...stages.map(stage => data?.counts[stage.name] || 0))
   const can = (permission: string) => me.platform || me.permissions.includes('*') || me.permissions.includes(permission)
   const metrics = [
