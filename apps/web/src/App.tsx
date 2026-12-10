@@ -115,7 +115,8 @@ function AppShell({ me, children }: { me: Me; children: React.ReactNode }) {
 export default function App() {
   const location = useLocation()
   if (location.pathname.startsWith('/trip/')) return <Suspense fallback={<div className="loading-screen">Opening your trip…</div>}><TripPortal key={location.pathname}/></Suspense>
-  return <WorkspaceApp/>
+  if (location.pathname.startsWith('/forms/')) return <WorkspaceApp/>
+  return <div className="crm-palette"><WorkspaceApp/></div>
 }
 
 function WorkspaceApp() {

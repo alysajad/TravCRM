@@ -10,5 +10,6 @@ import '@fontsource/karla/latin-600.css'
 import '@fontsource/karla/latin-700.css'
 import './styles.css'
 import './theme.css'
+import './crm-palette.css'
 
 ReactDOM.createRoot(document.getElementById('root')!).render(<React.StrictMode><BrowserRouter><App /></BrowserRouter></React.StrictMode>)
