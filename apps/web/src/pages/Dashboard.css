@@ -1,0 +1,72 @@
+.dashboard-page > .metric-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+.dashboard-page .metric-card {
+  display: grid;
+  container-type: inline-size;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "label icon" "value value" "hint hint";
+  align-content: start;
+  align-items: center;
+  gap: 8px;
+  min-height: 132px;
+  padding: 16px 18px;
+  border-radius: 15px;
+}
+.dashboard-page .metric-icon { grid-area: icon; width: 30px; height: 30px; }
+.dashboard-page .metric-label { grid-area: label; margin: 0; }
+.dashboard-page .metric-card > strong { grid-area: value; font-size: clamp(1.3rem, 1.7vw, 1.9rem); line-height: 1.15; margin: 0; overflow-wrap: anywhere; }
+.dashboard-page .metric-long-value > strong { font-size: clamp(.85rem, 8cqi, 1.9rem); }
+.dashboard-page .metric-hint { grid-area: hint; min-width: 0; }
+.dashboard-page .metric-hint svg, .dashboard-page .work-row > svg { flex: none; }
+.dashboard-page > .dashboard-panel { margin-bottom: 20px; }
+.dashboard-page .dashboard-panel-head { gap: 16px; flex-wrap: wrap; }
+.dashboard-page .arrival-list { margin-top: 12px; }
+.dashboard-page .arrival-list .work-date { width: 46px; font-size: .75rem; }
+.dashboard-page .work-row { min-width: 0; }
+.dashboard-page .work-copy strong, .dashboard-page .work-copy small { white-space: normal; overflow-wrap: anywhere; }
+.dashboard-page .empty { padding: 28px 16px; }
+.current-tour-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 20px; }
+.current-tour { min-width: 0; border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
+.current-tour-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.current-tour-head > div { min-width: 0; }
+.current-tour-head h3 { margin: 0; font-family: inherit; font-size: .95rem; letter-spacing: normal; overflow-wrap: anywhere; }
+.current-tour-head p { margin: 6px 0 0; color: var(--muted); font-size: .78rem; overflow-wrap: anywhere; }
+.tour-day { flex: none; border-radius: 6px; padding: 6px 8px; background: var(--brand-soft); color: var(--brand-action); font-size: .75rem; font-weight: 700; }
+.current-tour progress { display: block; width: 100%; height: 5px; margin: 16px 0; border: 0; border-radius: 5px; overflow: hidden; background: #eee; accent-color: var(--brand); }
+.current-tour progress::-webkit-progress-bar { background: #eee; }
+.current-tour progress::-webkit-progress-value { background: var(--brand); }
+.current-tour progress::-moz-progress-bar { background: var(--brand); }
+.current-tour-plan strong { font-size: .88rem; overflow-wrap: anywhere; }
+.current-tour-plan small { display: block; margin-top: 4px; color: var(--muted); }
+.current-tour-plan p { font-size: .85rem; line-height: 1.55; color: var(--muted); overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.current-tour footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--line); font-size: .75rem; color: var(--muted); }
+.tour-list-note { color: var(--muted); font-size: .85rem; }
+.tour-list-note a { color: var(--brand-action); text-decoration: underline; }
+.dashboard-page .mix-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px 32px; }
+.dashboard-page .mix-panel .dashboard-panel-head { grid-column: 1 / -1; }
+.dashboard-page .mix-visual { grid-column: 1; grid-row: 2; padding: 8px 0; }
+.dashboard-page .mix-legend { grid-column: 2; grid-row: 2; margin: 0; align-self: center; gap: 6px; }
+.dashboard-page .mix-ring { width: 160px; }
+@media (max-width: 1100px) {
+  .dashboard-page > .metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .dashboard-page .heading-buttons { width: 100%; flex-wrap: wrap; }
+  .dashboard-page .heading-buttons .button { flex: 1; }
+  .dashboard-page .metric-card { padding: 14px; min-height: 128px; }
+  .dashboard-page .metric-label { font-size: .75rem; }
+  .dashboard-page .metric-hint { font-size: .68rem; }
+  .current-tour-grid { grid-template-columns: minmax(0, 1fr); }
+  .current-tour { padding: 14px; }
+  .current-tour-head { flex-wrap: wrap; }
+  .dashboard-page .mix-panel { column-gap: 12px; }
+  .dashboard-page .mix-ring { width: min(130px, 100%); }
+}
+@media (max-width: 360px) {
+  .dashboard-page > .metric-grid { grid-template-columns: minmax(0, 1fr); }
+  .dashboard-page .mix-panel { grid-template-columns: minmax(0, 1fr); }
+  .dashboard-page .mix-legend { grid-column: 1; grid-row: 3; }
+}

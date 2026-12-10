@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
-import { Link, NavLink, Navigate, Route, Routes, useLocation } from 'react-router-dom'
+import { Link, NavLink, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import { Activity, BarChart3, Bell, BriefcaseBusiness, Building2, ChevronDown, CircleDollarSign, ClipboardCheck, Compass, FileText, Hotel, LayoutDashboard, LibraryBig, LogOut, MapPin, Menu, ReceiptText, Search, Settings2, Shield, Users, Wallet, X } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { api, configured, selectCompany, supabase, type Me } from './api'
@@ -121,6 +121,7 @@ export default function App() {
 
 function WorkspaceApp() {
   const location = useLocation()
+  const navigate = useNavigate()
   const [signedIn, setSignedIn] = useState<boolean | null>(null)
   const [me, setMe] = useState<Me | null>(null)
   const [error, setError] = useState('')
@@ -134,7 +135,7 @@ function WorkspaceApp() {
   if (!configured) return <div className="choice-page"><div className="choice-card"><Brand/><h1>Connect TravCRM</h1><p className="muted">Copy both example environment files, add your Supabase project keys, and start the API and web apps.</p><code>apps/web/.env.example<br/>apps/api/.env.example</code></div></div>
   if (location.pathname.startsWith('/forms/')) return <Suspense fallback={<div className="loading-screen">Opening form…</div>}><PublicLeadForm/></Suspense>
   if (signedIn === null) return <div className="loading-screen">Opening workspace…</div>
-  if (!signedIn) return <Login onLogin={() => setSignedIn(true)}/>
+  if (!signedIn) return <Login onLogin={() => { navigate('/', { replace: true }); setSignedIn(true) }}/>
   if (location.pathname === '/set-password') return <SetPassword/>
   if (error) return <div className="choice-page"><div className="choice-card"><h1>Account access</h1><p className="form-error">{error}</p><button className="button secondary" onClick={() => { setError(''); api<Me>('/me').then(setMe).catch(e => setError(e.message)) }}>Try again</button><button className="text-button" onClick={() => selectCompany('')}>Choose another company</button><button className="text-button" onClick={() => supabase?.auth.signOut()}>Sign out</button></div></div>
   if (!me) return <div className="loading-screen">Loading your workspace…</div>

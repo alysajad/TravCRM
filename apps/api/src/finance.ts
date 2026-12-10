@@ -3,6 +3,7 @@ import { z } from 'zod'
 import { admin, audit, HttpError, requirePermission, unwrap } from './core.js'
 import { recordPdf } from './pdf.js'
 import { modules, statuses } from './modules.js'
+import { currentTour } from './dashboard.js'
 
 const paymentInput = z.object({ quote_id: z.uuid(), amount: z.coerce.number().positive().max(999999999), paid_at: z.iso.date(), method: z.string().trim().min(1).max(80), reference: z.string().max(200).optional(), notes: z.string().max(2000).optional() })
 const path = (x: unknown) => x as { id: string; slug: string }
@@ -90,9 +91,9 @@ export async function registerFinance(app: FastifyInstance): Promise<void> {
     if (dueError) throw new HttpError(400, dueError.message)
     const { count: quoteCount } = ctx.platform || ctx.permissions.includes('*') || ctx.permissions.includes('quotes.read') ? await ctx.db.from('quotes').select('id', { count: 'exact', head: true }).eq('company_id', ctx.companyId) : { count: 0 }
     const canReadBookings = ctx.platform || ctx.permissions.includes('*') || ctx.permissions.includes('bookings.read')
-    let bookingMetrics = { todayArrivals: 0, tomorrowArrivals: 0, activeBookings: 0, pendingHotelConfirmations: 0, unpaidBalance: 0, upcomingBookings: [] as any[] }
+    let bookingMetrics = { todayArrivals: 0, tomorrowArrivals: 0, activeBookings: 0, pendingHotelConfirmations: 0, unpaidBalance: 0, upcomingBookings: [] as any[], currentTours: [] as NonNullable<ReturnType<typeof currentTour>>[], currentToursTotal: 0 }
     if (canReadBookings) {
-      const [todayResult, tomorrowResult, activeResult, pendingResult, upcomingResult, bookingResult, quoteSeriesResult, paymentResult] = await Promise.all([
+      const [todayResult, tomorrowResult, activeResult, pendingResult, upcomingResult, bookingResult, quoteSeriesResult, paymentResult, currentResult] = await Promise.all([
         ctx.db.from('bookings').select('id', { count: 'exact', head: true }).eq('company_id', ctx.companyId).eq('arrival_date', today).neq('status', 'cancelled'),
         ctx.db.from('bookings').select('id', { count: 'exact', head: true }).eq('company_id', ctx.companyId).eq('arrival_date', tomorrow).neq('status', 'cancelled'),
         ctx.db.from('bookings').select('id', { count: 'exact', head: true }).eq('company_id', ctx.companyId).in('status', ['confirmed','in_progress']),
@@ -100,12 +101,13 @@ export async function registerFinance(app: FastifyInstance): Promise<void> {
         ctx.db.from('bookings').select('id,booking_number,client_name,destination,arrival_date,status').eq('company_id', ctx.companyId).gte('arrival_date', today).neq('status', 'cancelled').order('arrival_date').limit(6),
         ctx.db.from('bookings').select('quote_series_id,total_amount').eq('company_id', ctx.companyId).neq('status', 'cancelled').limit(10000),
         ctx.db.from('quotes').select('id,quote_series_id').eq('company_id', ctx.companyId).limit(10000),
-        ctx.db.from('payments').select('quote_id,amount').eq('company_id', ctx.companyId).limit(10000)
+        ctx.db.from('payments').select('quote_id,amount').eq('company_id', ctx.companyId).limit(10000),
+        ctx.db.from('bookings').select('id,booking_number,client_name,destination,arrival_date,departure_date,status,snapshot', { count: 'exact' }).eq('company_id', ctx.companyId).in('status', ['confirmed','in_progress']).lte('arrival_date', today).gte('departure_date', today).order('arrival_date').order('id').limit(12)
       ])
-      for (const result of [todayResult, tomorrowResult, activeResult, pendingResult, upcomingResult, bookingResult, quoteSeriesResult, paymentResult]) if (result.error) throw new HttpError(400, result.error.message)
+      for (const result of [todayResult, tomorrowResult, activeResult, pendingResult, upcomingResult, bookingResult, quoteSeriesResult, paymentResult, currentResult]) if (result.error) throw new HttpError(400, result.error.message)
       const seriesByQuote = new Map((quoteSeriesResult.data || []).map(row => [row.id, row.quote_series_id])); const paid = new Map<string, number>()
       for (const row of paymentResult.data || []) { const series = seriesByQuote.get(row.quote_id); if (series) paid.set(series, number((paid.get(series) || 0) + number(row.amount))) }
-      bookingMetrics = { todayArrivals: todayResult.count || 0, tomorrowArrivals: tomorrowResult.count || 0, activeBookings: activeResult.count || 0, pendingHotelConfirmations: pendingResult.count || 0, unpaidBalance: number((bookingResult.data || []).reduce((sum, row) => sum + Math.max(0, number(row.total_amount) - (paid.get(row.quote_series_id) || 0)), 0)), upcomingBookings: upcomingResult.data || [] }
+      bookingMetrics = { todayArrivals: todayResult.count || 0, tomorrowArrivals: tomorrowResult.count || 0, activeBookings: activeResult.count || 0, pendingHotelConfirmations: pendingResult.count || 0, unpaidBalance: number((bookingResult.data || []).reduce((sum, row) => sum + Math.max(0, number(row.total_amount) - (paid.get(row.quote_series_id) || 0)), 0)), upcomingBookings: upcomingResult.data || [], currentTours: (currentResult.data || []).flatMap(booking => { const tour = currentTour(booking, today); return tour ? [tour] : [] }), currentToursTotal: currentResult.count || 0 }
     }
     const missedFollowups = canReadFollowups ? followups.filter(row => String(row.data?.due_date || '') < today).length : 0
     const todayFollowups = canReadFollowups ? followups.filter(row => row.data?.due_date === today).length : 0
@@ -114,7 +116,7 @@ export async function registerFinance(app: FastifyInstance): Promise<void> {
       ctx.db.from('booking_tasks').select('id', { count: 'exact', head: true }).eq('company_id', ctx.companyId).in('status', ['todo','in_progress','blocked']),
       ctx.db.from('booking_tasks').select('id', { count: 'exact', head: true }).eq('company_id', ctx.companyId).in('status', ['todo','in_progress','blocked']).lt('due_at', new Date().toISOString())
     ]) : [{ count: 0 }, { count: 0 }]
-    return { counts: Object.fromEntries(counts), totalQueries: counts.reduce((sum, [, value]) => sum + value, 0), totalQuotes: quoteCount || 0, dueFollowups: dueFollowups || 0, todayFollowups, missedFollowups, openTasks: openTasks.count || 0, overdueTasks: overdueTasks.count || 0, arrivals, followups, ...bookingMetrics }
+    return { today, counts: Object.fromEntries(counts), totalQueries: counts.reduce((sum, [, value]) => sum + value, 0), totalQuotes: quoteCount || 0, dueFollowups: dueFollowups || 0, todayFollowups, missedFollowups, openTasks: openTasks.count || 0, overdueTasks: overdueTasks.count || 0, arrivals, followups, ...bookingMetrics }
   })
 
   app.get('/records/:slug/:id/pdf', async (request, reply) => {

@@ -12,7 +12,7 @@ type Overview = { client: Client; summary: { queries?: number; booked_trips?: nu
 const can = (me: Me, permission: string) => me.platform || me.permissions.includes('*') || me.permissions.includes(permission)
 const blank = { name: '', phone: '', email: '', address: '', status: 'Active' }
 
-function ClientForm({ initial, close, saved }: { initial?: Client; close: () => void; saved: () => void }) {
+export function ClientForm({ initial, close, saved }: { initial?: Client; close: () => void; saved: () => void }) {
   const [form, setForm] = useState(initial ? { name: initial.title, phone: initial.data.phone || '', email: initial.data.email || '', address: initial.data.address || '', status: initial.status } : blank)
   const [busy, setBusy] = useState(false); const [error, setError] = useState('')
   const save = async (event: React.FormEvent) => { event.preventDefault(); setBusy(true); setError(''); try { initial ? await patch(`/records/clients/${initial.id}`, form) : await post('/records/clients', form); saved() } catch (e) { setError((e as Error).message) } finally { setBusy(false) } }
